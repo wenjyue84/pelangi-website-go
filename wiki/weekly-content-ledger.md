@@ -82,3 +82,7 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-11-26: `suresh-peters-legends-vibe-live-in-jb-5-december-2026-paradigm-mall` (EN). Sources: bernama.com 2026-10-13, thesun.my (same Bernama wire, so effectively one source); ticket status/showtime unconfirmed (stated). Cover: generated text cover, own work, no licence issue.
 
 - Daily 2026-11-27: no post (no verifiable fresh topic; see log.md).
+
+- Daily 2026-11-28: no post (no verifiable fresh topic; see log.md).
+
+- Daily 2026-11-29: `rts-link-fares-january-2027-bukit-chagar-shuttle-what-we-know` (EN). Sources: cj.my, urgent.news 2026-11-27 (both secondary; fare estimate S$5-7 flagged unconfirmed). Cover: generated text cover, own work.

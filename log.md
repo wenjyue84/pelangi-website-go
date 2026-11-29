@@ -223,3 +223,11 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 
 ## [2026-11-27] content | no daily blog (no verifiable fresh topic)
 - no post: searched Causeway/JB news, Singapore-border rules, December JB events, Malaysia visitor rules. Fresh items already covered (VEP S$50, VEP fines, taxi quota, India visa-free end, passport renewal, RTS scanners, digital clearance, school holidays). Foreign-visitor medical-cost announcement (16 Nov) not found in any fetched source; Woodlands worker-bus hall is a June 2026 item, not fresh. No December JB event with 2026 dates confirmed. Mall-events Fri edition already shipped today.
+
+## [2026-11-28] content | no daily blog (no verifiable fresh topic)
+- no post: searched Causeway/Woodlands-Tuas, border rules, RTS Link, JB Christmas/NYE events, Johor news. Only hits: ICA year-end advisory incl. wrong-passport/QR cases 46->74 (covered in 20261119 post), RTS Link Feb 2027 (covered by rts-link-delayed-february-2027-visa-run-jb), VEP/taxi quota/India visa-free (covered). No 2026 JB countdown/Christmas event listing confirmed. Nothing deployed or committed.
+
+## [2026-11-29] content | RTS Link fares expected January 2027 + Bukit Chagar shuttle (Daily blog)
+- Slug `rts-link-fares-january-2027-bukit-chagar-shuttle-what-we-know`; file `go-site/internal/data/blog_rts_fares_shuttle_20261129.go`. EN only.
+- Sources fetched 2026-11-29: cj.my (undated page), urgent.news 2026-11-27. Malay Mail, paultan, theindependent.sg, newsy-today = 403, unused. Sources disagree on assembly date (25 vs 26 Nov); post says so. Dec 1-15 immigration simulation and Causeway tidal flow not confirmed by fetched pages, omitted.
+- Cover: generated text cover. go vet/test ok, build.sh gate ok, deployed, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
