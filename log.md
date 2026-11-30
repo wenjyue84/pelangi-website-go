@@ -231,3 +231,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `rts-link-fares-january-2027-bukit-chagar-shuttle-what-we-know`; file `go-site/internal/data/blog_rts_fares_shuttle_20261129.go`. EN only.
 - Sources fetched 2026-11-29: cj.my (undated page), urgent.news 2026-11-27. Malay Mail, paultan, theindependent.sg, newsy-today = 403, unused. Sources disagree on assembly date (25 vs 26 Nov); post says so. Dec 1-15 immigration simulation and Causeway tidal flow not confirmed by fetched pages, omitted.
 - Cover: generated text cover. go vet/test ok, build.sh gate ok, deployed, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-11-30] content | Visit Johor campaign extended into 2027 (Daily blog)
+- Slug `visit-johor-extended-2027-what-it-means-for-visitors`; file `go-site/internal/data/blog_visit_johor_extended_20261130.go`. EN only.
+- Sources fetched 2026-11-30: NST 26 Oct 2026, The Star 26 Oct and 27 Oct 2026. Berita Harian (403) not used; the 19 Nov NST article was not opened (only its related-link headline, quoted as such). 31 Dec 2027 end date flagged unconfirmed. GEGO festival page still unfetchable (verification loader), not used.
+- Cover: generated text cover, own work.

@@ -86,3 +86,5 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-11-28: no post (no verifiable fresh topic; see log.md).
 
 - Daily 2026-11-29: `rts-link-fares-january-2027-bukit-chagar-shuttle-what-we-know` (EN). Sources: cj.my, urgent.news 2026-11-27 (both secondary; fare estimate S$5-7 flagged unconfirmed). Cover: generated text cover, own work.
+
+- Daily 2026-11-30: `visit-johor-extended-2027-what-it-means-for-visitors` (EN). Sources: NST 26 Oct, The Star 26+27 Oct 2026 (Nov 19 announcement itself unread; end date unconfirmed, flagged). Cover: generated text cover, own work.
