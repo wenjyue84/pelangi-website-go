@@ -236,3 +236,6 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `visit-johor-extended-2027-what-it-means-for-visitors`; file `go-site/internal/data/blog_visit_johor_extended_20261130.go`. EN only.
 - Sources fetched 2026-11-30: NST 26 Oct 2026, The Star 26 Oct and 27 Oct 2026. Berita Harian (403) not used; the 19 Nov NST article was not opened (only its related-link headline, quoted as such). 31 Dec 2027 end date flagged unconfirmed. GEGO festival page still unfetchable (verification loader), not used.
 - Cover: generated text cover, own work.
+
+## [2026-12-01] content | no daily blog (no verifiable fresh topic)
+- no post: searched JB/Causeway/Woodlands-Tuas news, border rules, JB Christmas/NYE events, RTS Link. Only hits: RTS dry run Dec / Feb 2027 (covered by rts-link-delayed-february-2027-visa-run-jb and rts-link-fares post), JW Marriott JB opening 30 Nov (luxury hotel press release, off-audience), an undated AsiaOne "No walking" Causeway sign headline that could not be found on the AsiaOne tag page, so unverified. No 2026 JB Christmas/countdown listing confirmed. Nothing deployed.
