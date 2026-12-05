@@ -239,3 +239,23 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 
 ## [2026-12-01] content | no daily blog (no verifiable fresh topic)
 - no post: searched JB/Causeway/Woodlands-Tuas news, border rules, JB Christmas/NYE events, RTS Link. Only hits: RTS dry run Dec / Feb 2027 (covered by rts-link-delayed-february-2027-visa-run-jb and rts-link-fares post), JW Marriott JB opening 30 Nov (luxury hotel press release, off-audience), an undated AsiaOne "No walking" Causeway sign headline that could not be found on the AsiaOne tag page, so unverified. No 2026 JB Christmas/countdown listing confirmed. Nothing deployed.
+
+## [2026-12-02] content | no JB mall events post (no change vs 20261127 edition)
+- no post: window 3-17 Dec 2026. Fetched 2026-12-02: johormalls.com (news p1-3), midvalleysouthkey.com /whats-on/ and /whats-on/upcoming-week/, suteramall.com Happenings (+eid 302/303), WebSearch for City Square / Komtar JBCC / Paradigm / AEON. Only new item vs the 27 Nov edition: YSL Christmas Pop-Up, Mid Valley Southkey North Court, 7 Dec 2026 - 3 Jan 2027 (no time/admission stated). Everything else in the window (JB Sofa Fair and Watsons Expo 3-6 Dec, Jo Malone Christmas to 6 Dec, MVSK Christmas 2026, Maybank programmes, Sutera Jingle & Joy / Icy Pixie, LEGOLAND Brick-Tacular) is already in 20261127. Rule: publish only if >=3 events changed, so skipped. No other mall (City Square, Komtar JBCC, Paradigm, AEON, KSL) has a confirmed event in the window. Nothing built, deployed or committed.
+
+## [2026-12-02] content | no daily blog (no verifiable fresh topic)
+- no post: searched Causeway/Woodlands news, school-holiday jams/RTS Link, new Malaysia-Singapore rules, JB Christmas/NYE countdown. Newest item is the 4 Nov Woodlands blackout jam (older than 7 days, near-covered); year-end ICA advisory already covered (20261119 post); no 2026 JB countdown listing found (only 2025-26 season). Nothing built, deployed or committed.
+
+## [2026-12-03] content | no daily blog (no verifiable fresh topic)
+- no post: searched Causeway/Woodlands news, ICA school-holiday advisory, new Malaysia-Singapore rules, JB Christmas/NYE countdown. Only hits: ICA year-end advisory 20 Nov-3 Jan (already covered by 20261119 post), 4 Nov Woodlands jam (older than 7 days, covered), RTS Link Jan vs Feb 2027 (covered), no 2026 JB countdown listing found. Nothing built, deployed or committed.
+
+## [2026-12-04] content | no JB mall events post (no change vs 20261127 edition)
+- no post: window 5-18 Dec 2026. Fetched 2026-12-04: johormalls.com events category (27 items, p1-3; only LEGOLAND Brick-Tacular 13 Nov-3 Jan overlaps), midvalleysouthkey.com /whats-on/upcoming-week/, suteramall.com (titles only, no dates/venue/admission stated), WebSearch for City Square / Komtar JBCC / Paradigm / AEON Tebrau (no confirmed December event). New vs 20261127: only HOMElove Home & Living Exhibition (MVEC South Court Hall 1&2, 3rd Floor, 11-13 Dec 2026, no time/admission stated) and YSL Christmas Pop-Up (7 Dec-3 Jan, already noted 12-02). 2 changed < 3 threshold, so skipped. Nothing built, deployed or committed. Working tree has unrelated uncommitted go-site edits (blog_*.go, handlers/seo_meta.go, middleware.go) untouched.
+
+## [2026-12-04] content | no daily blog (no verifiable fresh topic)
+- no post: searched Causeway/Woodlands news Dec 2026 and ICA school-holiday advisory. No item dated within last 7 days; only ICA year-end advisory 20 Nov-3 Jan (covered by 20261119 post), 4 Nov Woodlands jam / ICA refutation (covered by causeway_nov4 post), RTS Link Jan 2027 (covered). Nothing built, deployed or committed.
+
+## [2026-12-05] content | Causeway tidal flow for lorries from 1 Dec 2026 (Daily blog)
+- Slug `causeway-tidal-flow-lorries-1-december-2026-what-it-means-for-jb-travellers`; file `go-site/internal/data/blog_causeway_tidal_flow_20261205.go`. EN only.
+- Sources fetched 2026-12-05: The Star 2026-11-30 (Venesa Devi), Mothership 2026-11-27 (Nadya Pang). Neither confirms it actually opened 1 Dec, lane/direction, or private-car effect; post says so.
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
