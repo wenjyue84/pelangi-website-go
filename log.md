@@ -259,3 +259,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `causeway-tidal-flow-lorries-1-december-2026-what-it-means-for-jb-travellers`; file `go-site/internal/data/blog_causeway_tidal_flow_20261205.go`. EN only.
 - Sources fetched 2026-12-05: The Star 2026-11-30 (Venesa Devi), Mothership 2026-11-27 (Nadya Pang). Neither confirms it actually opened 1 Dec, lane/direction, or private-car effect; post says so.
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-06] content | RTS Link one-stop immigration at Woodlands North (Daily blog)
+- Slug `rts-link-woodlands-north-one-stop-immigration-what-travellers-need-to-know`; file `go-site/internal/data/blog_rts_one_stop_immigration_20261206.go`. EN only.
+- Sources fetched 2026-12-06: The Star (ST/ANN) 2 Dec and 3 Dec 2026, Mothership 5 Sep 2026. Malay Mail 403 unread; ICA page only partly read, not cited. Opening date conflicts (Jan vs Feb 2027); fares, hours, passport stamping unconfirmed (stated in post).
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.

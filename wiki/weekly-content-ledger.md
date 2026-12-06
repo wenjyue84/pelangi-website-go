@@ -90,3 +90,5 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-11-30: `visit-johor-extended-2027-what-it-means-for-visitors` (EN). Sources: NST 26 Oct, The Star 26+27 Oct 2026 (Nov 19 announcement itself unread; end date unconfirmed, flagged). Cover: generated text cover, own work.
 
 - Daily 2026-12-05: `causeway-tidal-flow-lorries-1-december-2026-what-it-means-for-jb-travellers` (EN). Sources: The Star 2026-11-30, Mothership 2026-11-27 (actual opening on 1 Dec unconfirmed, stated). Cover: generated text cover, own work.
+
+- Daily 2026-12-06: `rts-link-woodlands-north-one-stop-immigration-what-travellers-need-to-know` (EN). Sources: The Star 2+3 Dec 2026 (ST/ANN), Mothership 2026-09-05 (opening date Jan vs Feb conflict, stated). Cover: generated text cover, own work.
