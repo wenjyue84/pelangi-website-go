@@ -264,3 +264,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `rts-link-woodlands-north-one-stop-immigration-what-travellers-need-to-know`; file `go-site/internal/data/blog_rts_one_stop_immigration_20261206.go`. EN only.
 - Sources fetched 2026-12-06: The Star (ST/ANN) 2 Dec and 3 Dec 2026, Mothership 5 Sep 2026. Malay Mail 403 unread; ICA page only partly read, not cited. Opening date conflicts (Jan vs Feb 2027); fares, hours, passport stamping unconfirmed (stated in post).
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-07] content | Illegal cross-border rides, Singapore S$10,000 fine (Daily blog)
+- Slug `illegal-cross-border-rides-singapore-s10000-fine-december-2026-jb-travellers`; file `go-site/internal/data/blog_illegal_rides_fines_20261207.go`. EN only.
+- Sources fetched 2026-12-07: NST 2026-12-04, Mothership 2026-10-08. Official gov.sg/MHA pages did not confirm P2P penalties or commencement date (1 Dec is NST's claim; stated in post).
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
