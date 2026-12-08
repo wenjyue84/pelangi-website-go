@@ -269,3 +269,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `illegal-cross-border-rides-singapore-s10000-fine-december-2026-jb-travellers`; file `go-site/internal/data/blog_illegal_rides_fines_20261207.go`. EN only.
 - Sources fetched 2026-12-07: NST 2026-12-04, Mothership 2026-10-08. Official gov.sg/MHA pages did not confirm P2P penalties or commencement date (1 Dec is NST's claim; stated in post).
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-08] content | Toppen Foodland JB opens 15 December 2026 (Daily blog)
+- Slug `toppen-foodland-johor-bahru-opens-15-december-2026-what-we-know`; file `go-site/internal/data/blog_toppen_foodland_20261208.go`. EN only.
+- Sources fetched 2026-12-08: Seth Lui (updated 2 Dec 2026), PR Newswire APAC/Toppen release (17 Aug 2026), EdgeProp (1 Apr 2026). Only Seth Lui gives 15 Dec, hours, address; floor conflicts (Ground vs P1); prices/parking/transport unconfirmed (stated in post).
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
