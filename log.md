@@ -274,3 +274,14 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `toppen-foodland-johor-bahru-opens-15-december-2026-what-we-know`; file `go-site/internal/data/blog_toppen_foodland_20261208.go`. EN only.
 - Sources fetched 2026-12-08: Seth Lui (updated 2 Dec 2026), PR Newswire APAC/Toppen release (17 Aug 2026), EdgeProp (1 Apr 2026). Only Seth Lui gives 15 Dec, hours, address; floor conflicts (Ground vs P1); prices/parking/transport unconfirmed (stated in post).
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-09] content | JB mall events 10–23 Dec 2026 (Wed edition)
+- Slug `johor-bahru-mall-events-10-dec-23-dec-2026`; file `go-site/internal/data/blog_jb_mall_events_20261209.go`. EN only. Cover `site/public/images/blog/johor-bahru-mall-events-10-dec-23-dec-2026.webp` (gen_blog_cover.py).
+- Sources fetched 2026-12-09: Mid Valley Southkey What's On (this-week + upcoming-week + Christmas 2026 page), Sutera Mall Happenings (eid 302/303 are poster images only), johormalls.com LEGOLAND article. Thin window: only dated mall event is HOMElove Expo 11–13 Dec, Getha Roadshow 14–20 Dec; rest Christmas programmes. Paradigm/City Square sites failed (TLS cert error), johormalls events tag had nothing after 15 Nov, web search found nothing for City Square/Paradigm/Komtar JBCC/AEON — post says so.
+- build.sh (cover gate + css + linux binary) ok; scp cover + binary, backup `pelangi-go.bak.20261209-022935`, swap, pm2 restart (pm2 lives at `/home/deploy/.nvm/versions/node/v24.15.0/bin`, not on non-interactive ssh PATH — add to PATH). Live: post 200 + markers, cover 200 image/webp, listed on /blog, healthz ok, check-blog-covers --live PASSED.
+- Build shipped unrelated uncommitted go-site edits: modified `blog_deepavali_causeway_20261105.go`, `handlers/handlers.go`, `handlers/middleware.go`; untracked `handlers/seo_meta.go` (+_test), blog_causeway_nov4_20261114.go and the earlier jb_mall_events editions. No commit made.
+
+## [2026-12-09] content | Malaysian taxis S$15 per trip into Singapore from 1 Jan 2027 (Daily blog)
+- Slug `malaysian-taxis-s15-per-trip-singapore-from-1-january-2027-jb-travellers`; file `go-site/internal/data/blog_taxi_psv_fee_20261209.go`. EN only. First pick (Indian visa-free end) dropped: already published 2026-11-24.
+- Sources fetched 2026-12-09: The Star ASEAN+ (ST/ANN, 25 Jun 2026), The Star (23 Nov 2026). Malay Mail 403, unused. Fare impact/exemptions/e-hailing not stated in sources; post says so.
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.

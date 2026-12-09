@@ -96,3 +96,4 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-12-07: `illegal-cross-border-rides-singapore-s10000-fine-december-2026-jb-travellers` (EN). Sources: NST 2026-12-04, Mothership 2026-10-08 (commencement date unconfirmed officially, stated). Cover: generated text cover, own work.
 
 - Daily 2026-12-08: `toppen-foodland-johor-bahru-opens-15-december-2026-what-we-know` (EN). Sources: Seth Lui (upd. 2 Dec 2026), PR Newswire APAC 2026-08-17, EdgeProp 2026-04-01 (date/hours single-source, floor conflict; stated). Cover: generated text cover, own work.
+- Daily 2026-12-09: `malaysian-taxis-s15-per-trip-singapore-from-1-january-2027-jb-travellers`. Sources: The Star ASEAN+ (25 Jun 2026), The Star (23 Nov 2026). Cover: generated text cover, own work (no licence).
