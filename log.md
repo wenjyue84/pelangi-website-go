@@ -285,3 +285,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `malaysian-taxis-s15-per-trip-singapore-from-1-january-2027-jb-travellers`; file `go-site/internal/data/blog_taxi_psv_fee_20261209.go`. EN only. First pick (Indian visa-free end) dropped: already published 2026-11-24.
 - Sources fetched 2026-12-09: The Star ASEAN+ (ST/ANN, 25 Jun 2026), The Star (23 Nov 2026). Malay Mail 403, unused. Fare impact/exemptions/e-hailing not stated in sources; post says so.
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-10] content | Johor budget hotels near 90% on year-end weekends (Daily blog)
+- Slug `johor-budget-hotels-90-percent-weekends-year-end-2026-book-early-jb`; file `go-site/internal/data/blog_johor_yearend_boom_20261210.go`. EN only.
+- Sources fetched 2026-12-10: The Star 2026-12-07 (Jarod Chia, 90% is one association's member budget hotels), The Star 2026-11-16 (ST/ANN, ICA advisory). No forecast/prices in sources; post says so.
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo (first scp shipped stale `pelangi-go-linux` by mistake, redeployed correct `pelangi-go` within a minute), live post 200 + marker, cover 200, check-blog-covers --live PASSED.
