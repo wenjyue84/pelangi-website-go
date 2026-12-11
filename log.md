@@ -290,3 +290,15 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `johor-budget-hotels-90-percent-weekends-year-end-2026-book-early-jb`; file `go-site/internal/data/blog_johor_yearend_boom_20261210.go`. EN only.
 - Sources fetched 2026-12-10: The Star 2026-12-07 (Jarod Chia, 90% is one association's member budget hotels), The Star 2026-11-16 (ST/ANN, ICA advisory). No forecast/prices in sources; post says so.
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Contabo (first scp shipped stale `pelangi-go-linux` by mistake, redeployed correct `pelangi-go` within a minute), live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-11] content | JB mall events 12 – 25 Dec 2026 (Fri events edition)
+- Slug `johor-bahru-mall-events-12-dec-25-dec-2026`; file `go-site/internal/data/blog_jb_mall_events_20261211.go`. EN only.
+- Sources fetched 2026-12-11: johormalls.com event pages (Festival Kraf Johor, AEON Tebrau City, HOMElove, Sutera, Aquatic Christmas, Toppen, City Square, Paradigm, LEGOLAND), midvalleysouthkey.com upcoming-week, suteramall.com Happenings. Komtar JBCC / AEON Bukit Indah: no confirmed dates, post says so.
+- Cover: generated text cover. build.sh gate ok, deployed to Hetzner (scp cover + binary, backup, swap). `pm2` not on PATH over non-interactive ssh: restart needed `source ~/.nvm/nvm.sh` first.
+- Verify: live post 200 + marker "Festival Kraf Johor, 17–28 Dec", cover 200, listed on /blog, check-blog-covers --live PASSED.
+- Working tree also shipped unrelated uncommitted edits: handlers.go, middleware.go, seo_meta.go(+test), blog_deepavali_causeway_20261105.go, other uncommitted blog files. No commit made.
+
+## [2026-12-11] content | Register for MyNIISe before the RTS Link opens (Daily blog)
+- Slug `myniise-register-before-rts-link-opens-bukit-chagar-egates-jb-guide`; file `go-site/internal/data/blog_myniise_rts_20261211.go`. EN only.
+- Sources fetched 2026-12-11: Bernama 2026-12-03, The Sun Malaysia (NIISe simulation), Lowyat.NET 2026-10-28, Malay Mail 2026-05-08. RTS opening month conflicts (Feb vs 1 Jan 2027), stated in post. Malay Mail 8 Dec Woodlands delay article 403, unused.
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
