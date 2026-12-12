@@ -302,3 +302,6 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `myniise-register-before-rts-link-opens-bukit-chagar-egates-jb-guide`; file `go-site/internal/data/blog_myniise_rts_20261211.go`. EN only.
 - Sources fetched 2026-12-11: Bernama 2026-12-03, The Sun Malaysia (NIISe simulation), Lowyat.NET 2026-10-28, Malay Mail 2026-05-08. RTS opening month conflicts (Feb vs 1 Jan 2027), stated in post. Malay Mail 8 Dec Woodlands delay article 403, unused.
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-12] content | no post (daily blog)
+- no post: every fresh topic found was already covered (year-end checkpoint traffic 20261119, visa-free India, RTS Feb 2027, MyNIISe, mall events) or unverifiable this run (Malay Mail 8 Dec Woodlands delay article 403; no confirmed 31 Dec 2026 JB countdown listings). Nothing published.
