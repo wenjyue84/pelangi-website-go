@@ -305,3 +305,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 
 ## [2026-12-12] content | no post (daily blog)
 - no post: every fresh topic found was already covered (year-end checkpoint traffic 20261119, visa-free India, RTS Feb 2027, MyNIISe, mall events) or unverifiable this run (Malay Mail 8 Dec Woodlands delay article 403; no confirmed 31 Dec 2026 JB countdown listings). Nothing published.
+
+## [2026-12-13] content | Is a JB day trip still worth a three-hour Causeway jam? (Daily blog)
+- Slug `jb-day-trip-worth-three-hour-causeway-jam-price-check-december-2026`; file `go-site/internal/data/blog_jb_trip_worth_it_20261213.go`. EN only.
+- Sources fetched 2026-12-13: NST 2026-12-02 (price comparison, social-media based, stated), The Star StarMetro 2026-03-05, The Star/ST-ANN 2026-11-16. Malay Mail 8 Dec Woodlands delay article 403, unused (stated in post).
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "S$27.90 in Singapore", cover 200, listed on /blog, check-blog-covers --live PASSED.
