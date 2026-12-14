@@ -310,3 +310,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `jb-day-trip-worth-three-hour-causeway-jam-price-check-december-2026`; file `go-site/internal/data/blog_jb_trip_worth_it_20261213.go`. EN only.
 - Sources fetched 2026-12-13: NST 2026-12-02 (price comparison, social-media based, stated), The Star StarMetro 2026-03-05, The Star/ST-ANN 2026-11-16. Malay Mail 8 Dec Woodlands delay article 403, unused (stated in post).
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "S$27.90 in Singapore", cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-14] content | Driving out of JB after 4 January 2027? Unpaid JPJ summonses can now stop you (Daily blog)
+- Slug `jpj-bar-singapore-cars-unpaid-summonses-leaving-malaysia-4-january-2027-jb-drivers`; file `go-site/internal/data/blog_jpj_exit_bar_20261214.go`. EN only.
+- Sources fetched 2026-12-14: The Star 2026-12-11, Mothership 2026-12-11 (checkpoint-stop wording inconsistent, stated in post; no per-summons amounts printed).
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "Aedy Fadly Ramli", cover 200, listed on /blog, check-blog-covers --live PASSED.
