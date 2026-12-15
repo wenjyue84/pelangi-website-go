@@ -315,3 +315,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `jpj-bar-singapore-cars-unpaid-summonses-leaving-malaysia-4-january-2027-jb-drivers`; file `go-site/internal/data/blog_jpj_exit_bar_20261214.go`. EN only.
 - Sources fetched 2026-12-14: The Star 2026-12-11, Mothership 2026-12-11 (checkpoint-stop wording inconsistent, stated in post; no per-summons amounts printed).
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "Aedy Fadly Ramli", cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-15] content | LEGOLAND Malaysia's year-end programme: Christmas events and a New Year's Eve drone show (Daily blog)
+- Slug `legoland-malaysia-brick-tacular-holidays-new-years-eve-drone-show-2026-jb-guide`; file `go-site/internal/data/blog_legoland_nye_20261215.go`. EN only.
+- Sources fetched 2026-12-15: LEGOLAND Malaysia press release 13 Nov 2026 + BRICK-TACULAR event page, Alvinology 2026-11-23. Drone count (500 vs "hundreds") and dates (31 Dec vs 31 Dec + 1 Jan) differ between sources, stated; show time/ticketing unpublished, stated.
+- Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "Brick-Tastic New Year Jam", cover 200, listed on /blog, check-blog-covers --live PASSED.
