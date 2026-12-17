@@ -102,3 +102,6 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-12-13: `jb-day-trip-worth-three-hour-causeway-jam-price-check-december-2026` (EN). Sources: NST 2026-12-02, The Star 2026-03-05, The Star/ST-ANN 2026-11-16; NST prices are social-media based and indicative (stated). Cover: generated text cover, own work.
 - Daily 2026-12-14: `jpj-bar-singapore-cars-unpaid-summonses-leaving-malaysia-4-january-2027-jb-drivers` (EN). Sources: The Star 2026-12-11, Mothership 2026-12-11; Mothership inconsistent on checkpoint stops (stated). Cover: generated text cover, own work.
 - Daily 2026-12-15: `legoland-malaysia-brick-tacular-holidays-new-years-eve-drone-show-2026-jb-guide` (EN). Sources: legoland.com.my press release 2026-11-13 + event page, Alvinology 2026-11-23; drone count/dates differ across sources and show time/price unpublished (stated). Cover: generated text cover, own work.
+
+- Daily 2026-12-16: no post (no verifiable fresh topic; see log.md).
+- Daily 2026-12-17: `causeway-second-link-queues-december-2026-what-happened-so-far-jb` (EN). Sources: AsiaOne 2026-12-10 and 2026-12-16 (same outlet relaying ICA; Malay Mail 403, unused; stated). Cover: generated text cover, own work.

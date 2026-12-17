@@ -320,3 +320,18 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `legoland-malaysia-brick-tacular-holidays-new-years-eve-drone-show-2026-jb-guide`; file `go-site/internal/data/blog_legoland_nye_20261215.go`. EN only.
 - Sources fetched 2026-12-15: LEGOLAND Malaysia press release 13 Nov 2026 + BRICK-TACULAR event page, Alvinology 2026-11-23. Drone count (500 vs "hundreds") and dates (31 Dec vs 31 Dec + 1 Jan) differ between sources, stated; show time/ticketing unpublished, stated.
 - Cover: generated text cover, own work. go vet/test ok, build.sh gate ok, deployed to Hetzner, live post 200 + marker "Brick-Tastic New Year Jam", cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-16] content | JB mall events 17 – 30 Dec 2026 (Wed events edition)
+- Slug `johor-bahru-mall-events-17-dec-30-dec-2026`; file `go-site/internal/data/blog_jb_mall_events_20261216.go`. EN only.
+- Sources fetched 2026-12-16 (via web-fetch agents; WebFetch tool unavailable in session): johormalls.com event pages (Festival Kraf Johor, Johor Premium Outlets Year End Sale, Big Bad Wolf R&F, AEON Tebrau, Sutera, Musichella, R&F countdown, Paradigm, City Square, Toppen, Mid Valley, LEGOLAND), midvalleysouthkey.com upcoming-week, suteramall.com Happenings. Conflicts stated in post (Big Bad Wolf closing time, Paradigm snowfall, R&F countdown hours third-party only). Komtar JBCC / AEON Bukit Indah: no listings, post says so.
+- Cover: generated text cover. build.sh gate ok, deployed to Hetzner 5.223.54.57 (scp cover + binary, backup, swap, pm2 restart after sourcing nvm). The pelangi-website-deploy skill still says Contabo 77.216.173.74; DEPLOY.md says Hetzner (correct).
+- Verify: live post 200 + marker "Festival Kraf Johor, 17–28 Dec", cover 200, listed on /blog, check-blog-covers --live PASSED.
+- Working tree also shipped unrelated uncommitted edits: handlers.go, middleware.go, seo_meta.go(+test), blog_deepavali_causeway_20261105.go, other uncommitted blog files. No commit made.
+
+## [2026-12-16] no post | daily blog
+- no post: no fresh verifiable topic. Searched ICA/Woodlands, RTS Link, Johor Bernama, 1 Jan 2027 changes; nothing new after 12-11 that is not already covered (VEP S$50, JPJ bar, taxis S$15, MyNIISe, LEGOLAND, mall events). 13th leaders retreat (4-5 Dec, Ipoh) has only one vague traveller item (foreign professionals); BusinessToday 403, no official 2026 statement fetched.
+
+## [2026-12-17] content | Causeway and Second Link queues, December 2026
+- Slug `causeway-second-link-queues-december-2026-what-happened-so-far-jb`; file `go-site/internal/data/blog_checkpoint_queues_20261217.go`. EN only.
+- Sources fetched 2026-12-17: AsiaOne 2026-12-10 (Tuas 3h+ advisory, 4 Dec 5h+ recap), AsiaOne 2026-12-16 (Woodlands advisory). Both same outlet relaying ICA posts; Malay Mail pages 403, unused (stated in post).
+- Cover: generated text cover, own work. vet ok; go test internal/data+handlers ok (full `go vet ./...` / `go test ./internal/...` timed out compiling pgx on this PC, narrowed); build.sh gate ok; deployed to Hetzner; live 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
