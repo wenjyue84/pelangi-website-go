@@ -335,3 +335,15 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `causeway-second-link-queues-december-2026-what-happened-so-far-jb`; file `go-site/internal/data/blog_checkpoint_queues_20261217.go`. EN only.
 - Sources fetched 2026-12-17: AsiaOne 2026-12-10 (Tuas 3h+ advisory, 4 Dec 5h+ recap), AsiaOne 2026-12-16 (Woodlands advisory). Both same outlet relaying ICA posts; Malay Mail pages 403, unused (stated in post).
 - Cover: generated text cover, own work. vet ok; go test internal/data+handlers ok (full `go vet ./...` / `go test ./internal/...` timed out compiling pgx on this PC, narrowed); build.sh gate ok; deployed to Hetzner; live 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-18] content | JB mall events 19 Dec – 1 Jan 2027 (Fri events edition)
+- Slug `johor-bahru-mall-events-19-dec-1-jan-2027`; file `go-site/internal/data/blog_jb_mall_events_20261218.go`. EN only.
+- Sources fetched 2026-12-18 (web-fetch agents; WebFetch tool unavailable in session): johormalls.com LEGOLAND article + December operator roundup (dated 13 Dec, so Festival Kraf, Outlets sale, AEON, Toppen, Paradigm, KOMTAR Christmas Factory are second-hand and labelled so), midvalleysouthkey.com upcoming-week + Christmas event page, suteramall.com Happenings + 5 detail pages. WebSearch found no extra confirmed dates. Changed vs 12-16: new Mega Home Electrical Fair (25–27 Dec), KOMTAR Christmas Factory, Maybank Dining Privileges; Big Bad Wolf, R&F countdown, City Square dates not re-verified, post says so and links the 17 Dec edition.
+- Cover: generated text cover. First build attempt failed (PowerShell `bash` = WSL); reran under Git Bash, gate passed. Deployed to Hetzner 5.223.54.57 (scp cover + binary, backup, swap, pm2 restart with nvm sourced).
+- Verify: live post 200 + marker "Mega Home Electrical Fair, 25–27 Dec", cover 200, listed on /blog, check-blog-covers --live PASSED.
+- Working tree also shipped unrelated uncommitted edits: handlers.go, middleware.go, seo_meta.go(+test), blog_deepavali_causeway_20261105.go, other uncommitted blog files. No commit made.
+
+## [2026-12-18] content | Changi Airport coach to Johor Bahru: TS1 and WTS9 (Daily blog)
+- Slug `changi-airport-coach-to-johor-bahru-ts1-wts9-fares-times-2026-guide`; file `go-site/internal/data/blog_changi_coach_20261218.go`. EN only.
+- Sources fetched 2026-12-18: changiairport.com official coach page (undated), wtstravel.com.sg/cross-border-service, littlebigreddot.com 2026-12-12 (secondary). Transtar's own site not readable (stated); Changi FAQ vs table time conflict stated. Yahoo "counter upgrade 15 Dec-15 Jan" item rejected: it is a 2023 article.
+- Cover: generated text cover, own work. go vet/test (data, handlers) ok, build.sh gate ok (run via Git Bash), deployed to Hetzner, live post 200 + marker "Walk-in not allowed", cover 200, listed on /blog, check-blog-covers --live PASSED.
