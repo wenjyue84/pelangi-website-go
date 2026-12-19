@@ -347,3 +347,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `changi-airport-coach-to-johor-bahru-ts1-wts9-fares-times-2026-guide`; file `go-site/internal/data/blog_changi_coach_20261218.go`. EN only.
 - Sources fetched 2026-12-18: changiairport.com official coach page (undated), wtstravel.com.sg/cross-border-service, littlebigreddot.com 2026-12-12 (secondary). Transtar's own site not readable (stated); Changi FAQ vs table time conflict stated. Yahoo "counter upgrade 15 Dec-15 Jan" item rejected: it is a 2023 article.
 - Cover: generated text cover, own work. go vet/test (data, handlers) ok, build.sh gate ok (run via Git Bash), deployed to Hetzner, live post 200 + marker "Walk-in not allowed", cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-19] content | MDAC moves to MyNIISe app from 1 Jan 2027, new health declaration (Daily blog)
+- Slug `mdac-via-myniise-app-1-january-2027-health-declaration-jb-visitors`; file `go-site/internal/data/blog_mdac_myniise_20261219.go`. EN only.
+- Sources fetched 2026-12-19: The Star 2026-12-16 (full body), Lowyat.NET 2026-10-28, TheSmartLocal (upd. 2026-06-23), NST 2026-07-02. NST 2026-08-11 priority-lane body did not load: unused. Stages, advance window, fees, old-site status, Singaporean exemption not stated in sources: post says so.
+- Cover: generated text cover, own work. vet/test (data, handlers) ok, build.sh gate ok (Git Bash), deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
