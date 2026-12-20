@@ -108,3 +108,4 @@ Follow-up by me after the agent: CW1 "RM2.60 (~SGD0.80)" fare removed from the v
 - Daily 2026-12-18: `changi-airport-coach-to-johor-bahru-ts1-wts9-fares-times-2026-guide` (EN). Sources: changiairport.com coach page, wtstravel.com.sg, Little Big Red Dot 2026-12-12 (secondary); Transtar site unread, stated. Cover: generated text cover, own work.
 
 - Daily 2026-12-19: `mdac-via-myniise-app-1-january-2027-health-declaration-jb-visitors` (EN). Sources: The Star 16 Dec 2026, Lowyat 28 Oct 2026, TheSmartLocal, NST 2 Jul 2026. Cover: generated text cover, own work.
+- Daily 2026-12-20: `new-places-to-eat-and-stay-johor-bahru-december-2026-toppen-foodland-jw-marriott` (EN). Sources: Seth Lui 1-2 Dec, CJ.my, Rus Tourism News 2 Dec, Daniel's Food Diary, Mid Valley Southkey tenant page; Toppen opening not confirmed post-event, stated. Cover: generated text cover, own work.

@@ -352,3 +352,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `mdac-via-myniise-app-1-january-2027-health-declaration-jb-visitors`; file `go-site/internal/data/blog_mdac_myniise_20261219.go`. EN only.
 - Sources fetched 2026-12-19: The Star 2026-12-16 (full body), Lowyat.NET 2026-10-28, TheSmartLocal (upd. 2026-06-23), NST 2026-07-02. NST 2026-08-11 priority-lane body did not load: unused. Stages, advance window, fees, old-site status, Singaporean exemption not stated in sources: post says so.
 - Cover: generated text cover, own work. vet/test (data, handlers) ok, build.sh gate ok (Git Bash), deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-20] content | New in JB December 2026: Toppen Foodland, Nasi Lemak Shop, Kumo Kumo, JW Marriott (Daily blog)
+- Slug `new-places-to-eat-and-stay-johor-bahru-december-2026-toppen-foodland-jw-marriott`; file `go-site/internal/data/blog_jb_new_openings_20261220.go`. EN only.
+- Sources fetched 2026-12-20: Seth Lui (guide updated 1 Dec; Toppen Foodland updated 2 Dec), CJ.my, Rus Tourism News 2 Dec, Hospemag, eHotelier, Daniel's Food Diary 29 Nov, midvalleysouthkey.com tenant page. Toppen 15 Dec opening and Kumo 14 Nov date are single/pre-event sources: stated. Eatbook rejected (wrong address). Other topics checked first (RTS fares, school holidays, tidal flow, illegal rides, Visit Johor, MDAC) were already covered.
+- Cover: generated text cover, own work. vet/test ok, build.sh gate ok, deployed to Hetzner; live post 200 + marker, cover 200, check-blog-covers --live PASSED.
