@@ -6,30 +6,38 @@
   var vh = innerHeight;
 
   // ---- scroll reveal: only nodes still below the fold are hidden, so nothing flashes ----
+  // Positions come from the observer's first (async) callback instead of
+  // getBoundingClientRect(), which forced a full synchronous layout of the
+  // page while it was still loading (Lighthouse "forced reflow", 2026-12-20).
   var sel = "main section:not(.min-h-screen) h2, main section:not(.min-h-screen) .grid > *, main article";
   var list = d.querySelectorAll(sel), els = [], i;
   for (i = 0; i < list.length && els.length < 90; i++) {
     var e = list[i];
-    if (e.closest("[data-no-reveal],.hidden,[hidden]") || e.getBoundingClientRect().top < vh * 0.92) continue;
+    if (e.closest("[data-no-reveal],.hidden,[hidden]")) continue;
     els.push(e);
   }
   if (els.length && "IntersectionObserver" in window) {
+    var seen = typeof WeakSet === "function" ? new WeakSet() : null;
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) {
-        if (!x.isIntersecting) return;
         var t = x.target;
+        if (seen && !seen.has(t)) {
+          // First report for this node: decide whether it starts below the fold.
+          seen.add(t);
+          if (x.boundingClientRect.top < vh * 0.92) { io.unobserve(t); return; }
+          var p = t.parentNode, n = 0, s = t;
+          while ((s = s.previousElementSibling) && n < 5) n++;
+          t.style.setProperty("--mi", p && p.classList.contains("grid") ? n : 0);
+          t.classList.add("m-pre");
+          return;
+        }
+        if (!x.isIntersecting || !t.classList.contains("m-pre")) return;
         io.unobserve(t);
         t.classList.add("m-in");
         setTimeout(function () { t.classList.remove("m-pre", "m-in"); t.style.removeProperty("--mi"); }, 1200);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    els.forEach(function (t) {
-      var p = t.parentNode, n = 0, s = t;
-      while ((s = s.previousElementSibling) && n < 5) n++;
-      t.style.setProperty("--mi", p && p.classList.contains("grid") ? n : 0);
-      t.classList.add("m-pre");
-      io.observe(t);
-    });
+    if (seen) els.forEach(function (t) { io.observe(t); });
   }
 
   // ---- festival ambience: floating motif particles, capped, paused when tab hidden ----

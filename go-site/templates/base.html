@@ -46,9 +46,9 @@
   <link rel="preload" href="/static/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/playfair-display-v40-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/static/css/app.css?v=20260915">
-  <link rel="stylesheet" href="/static/css/festival.css?v=20261104">
-  <link rel="stylesheet" href="/static/css/motion.css?v=20261104">
+  <link rel="stylesheet" href="{{asset "css/app.css"}}">
+  <link rel="stylesheet" href="{{asset "css/festival.css"}}">
+  <link rel="stylesheet" href="{{asset "css/motion.css"}}">
 
   <!-- Neutralize Google Translate's injected top banner + body shift -->
   <style>
@@ -103,11 +103,11 @@
   {{template "widgetsB" .}}
 
   <script>window.__PELANGI_CFG = {metaPixelId:"{{.MetaPixelID}}",tiktokPixelId:"{{.TikTokPixelID}}",sentryDsn:"{{.SentryDSN}}",clarityId:"{{.ClarityID}}",ga:"{{.GA}}"};</script>
-  <script src="/static/js/app.js" defer></script>
-  <script src="/static/js/motion.js?v=20261104" defer></script>
-  <script src="/static/js/widgets_a.js?v=sid2" defer></script>
-  <script src="/static/js/booking.js?v=rm35" defer></script>
-  <script src="/static/js/analytics.js" defer></script>
+  <script src="{{asset "js/app.js"}}" defer></script>
+  <script src="{{asset "js/motion.js"}}" defer></script>
+  <script src="{{asset "js/widgets_a.js"}}" defer></script>
+  <script src="{{asset "js/booking.js"}}" defer></script>
+  <script src="{{asset "js/analytics.js"}}" defer></script>
 
   <!-- Language selector engine: EN default (no external call); ZH/BM via Google Translate, loaded only when active -->
   <div id="google_translate_element" aria-hidden="true"></div>

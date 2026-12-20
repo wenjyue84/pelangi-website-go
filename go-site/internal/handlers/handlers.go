@@ -94,12 +94,32 @@ func (h *Handler) catchAll(w http.ResponseWriter, r *http.Request) {
 		if clean != "/" && !strings.Contains(clean, "..") {
 			fp := filepath.Join(h.publicDir, filepath.FromSlash(clean))
 			if info, err := os.Stat(fp); err == nil && !info.IsDir() {
+				setPublicCacheControl(w, r, clean)
 				http.ServeFile(w, r, fp)
 				return
 			}
 		}
 	}
 	h.notFound(w, r)
+}
+
+// setPublicCacheControl gives images and fonts from publicDir a browser/CDN
+// lifetime. Without it Cloudflare applied its 4-hour default, which Lighthouse
+// flagged on every page (2026-12-20). A ?v= query marks a versioned URL that
+// can be cached immutably; plain URLs get 30 days because files such as blog
+// covers are occasionally replaced in place. Text files (llms.txt, feeds, …)
+// keep the default so content edits show up quickly.
+func setPublicCacheControl(w http.ResponseWriter, r *http.Request, p string) {
+	switch strings.ToLower(path.Ext(p)) {
+	case ".webp", ".avif", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".woff2", ".woff", ".mp4", ".webm":
+	default:
+		return
+	}
+	if r.URL.Query().Get("v") != "" {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400")
 }
 
 // notFound renders the 404 page (ported from not-found.tsx).

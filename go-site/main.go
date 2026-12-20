@@ -108,10 +108,18 @@ func logging(next http.Handler) http.Handler {
 	})
 }
 
-// cacheControl sets a long-lived immutable cache header on hashed static assets.
+// cacheControl sets a long-lived immutable cache header on versioned static
+// assets (?v=<content hash> from render.AssetURL). An unversioned URL gets a
+// short lifetime so a changed file is picked up within the hour.
 func cacheControl(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		// Font files carry their version in the filename (inter-v20-…) and are
+		// referenced from app.css without ?v=, so they stay immutable too.
+		if r.URL.Query().Get("v") != "" || strings.HasPrefix(r.URL.Path, "fonts/") {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		} else {
+			w.Header().Set("Cache-Control", "public, max-age=3600")
+		}
 		next.ServeHTTP(w, r)
 	})
 }

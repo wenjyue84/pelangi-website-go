@@ -1,4 +1,5 @@
 {{define "head"}}
+<link rel="preload" as="image" fetchpriority="high" href="/images/exterior-v2-900.webp?v=1" imagesrcset="/images/exterior-v2-480.webp?v=1 480w, /images/exterior-v2-640.webp?v=1 640w, /images/exterior-v2-900.webp?v=1 900w" imagesizes="(min-width: 1024px) 600px, calc(100vw - 48px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,11 +76,16 @@
           <div class="relative group">
             <div class="absolute -inset-4 bg-linear-to-br from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 rounded-3xl opacity-60"></div>
             <div class="relative h-[450px] md:h-[550px] rounded-2xl overflow-hidden shadow-2xl">
+              <!-- LCP image on /about: eager + fetchpriority=high, preloaded in "head" with the same srcset -->
               <img
-                src="/images/exterior-v2.webp"
+                src="/images/exterior-v2-900.webp?v=1"
+                srcset="/images/exterior-v2-480.webp?v=1 480w, /images/exterior-v2-640.webp?v=1 640w, /images/exterior-v2-900.webp?v=1 900w"
+                sizes="(min-width: 1024px) 600px, calc(100vw - 48px)"
+                width="900"
+                height="1200"
                 alt="Pelangi Capsule Hostel building"
                 class="object-cover w-full h-full image-zoom"
-                loading="lazy"
+                fetchpriority="high"
               />
             </div>
             <!-- Floating badge -->

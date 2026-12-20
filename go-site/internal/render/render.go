@@ -5,6 +5,8 @@
 package render
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"html/template"
 	"io"
@@ -29,10 +31,48 @@ var funcs = template.FuncMap{
 	// Primary contact: Rainbot AI WhatsApp assistant (see data/contact.go).
 	"rainbotPhone":   func() string { return data.RainbotPhone },
 	"rainbotDisplay": func() string { return data.RainbotPhoneDisplay },
+	// asset returns a content-hashed URL for an embedded static file, e.g.
+	// {{asset "css/app.css"}} → /static/css/app.css?v=1a2b3c4d5e. The hash
+	// changes whenever the file changes, so the 1-year immutable cache on
+	// /static/ can never serve a stale copy (Cloudflare served a 3-month-old
+	// app.css under a hand-bumped ?v= before this, 2026-12-20).
+	"asset": AssetURL,
+}
+
+// assetHashes maps a static path (relative to static/) to a short content hash.
+var assetHashes = map[string]string{}
+
+// AssetURL returns /static/<p>?v=<content hash>. Unknown paths get no ?v= so
+// they fall back to the short cache lifetime instead of an immutable one.
+func AssetURL(p string) string {
+	p = strings.TrimPrefix(p, "/")
+	if h, ok := assetHashes[p]; ok {
+		return "/static/" + p + "?v=" + h
+	}
+	return "/static/" + p
+}
+
+// hashAssets fingerprints every file under static/ in fsys.
+func hashAssets(fsys fs.FS) error {
+	return fs.WalkDir(fsys, "static", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		b, err := fs.ReadFile(fsys, p)
+		if err != nil {
+			return err
+		}
+		sum := sha256.Sum256(b)
+		assetHashes[strings.TrimPrefix(p, "static/")] = hex.EncodeToString(sum[:])[:10]
+		return nil
+	})
 }
 
 // New parses every templates/pages/*.html file against base.html + partials.
 func New(fsys fs.FS) (*Renderer, error) {
+	if err := hashAssets(fsys); err != nil {
+		return nil, fmt.Errorf("render: hash static assets: %w", err)
+	}
 	pages, err := fs.Glob(fsys, "templates/pages/*.html")
 	if err != nil {
 		return nil, err

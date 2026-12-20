@@ -1,6 +1,11 @@
 package handlers
 
-import "net/http"
+import (
+	"net/http"
+	"strings"
+
+	"pelangi-website/internal/render"
+)
 
 // serviceWorker serves /sw.js — a vanilla PWA service worker equivalent to the
 // Serwist config in site/src/app/sw.ts: skipWaiting + clientsClaim +
@@ -10,13 +15,15 @@ func (h *Handler) serviceWorker(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
 	w.Header().Set("Service-Worker-Allowed", "/")
 	w.Header().Set("Cache-Control", "public, max-age=0, must-revalidate")
-	_, _ = w.Write([]byte(serviceWorkerJS))
+	// Precache the same content-hashed URLs the pages reference.
+	js := strings.NewReplacer("__APP_CSS__", render.AssetURL("css/app.css"), "__APP_JS__", render.AssetURL("js/app.js")).Replace(serviceWorkerJS)
+	_, _ = w.Write([]byte(js))
 }
 
 const serviceWorkerJS = `// Pelangi Capsule Hostel — service worker (ported from Serwist sw.ts)
 const CACHE = 'pelangi-v2'; // bump to evict stale /images/ (logo, exterior) — cache-first has no expiry
 const OFFLINE_URL = '/~offline';
-const PRECACHE = [OFFLINE_URL, '/static/css/app.css?v=20260915', '/static/js/app.js', '/favicon.svg'];
+const PRECACHE = [OFFLINE_URL, '__APP_CSS__', '__APP_JS__', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
