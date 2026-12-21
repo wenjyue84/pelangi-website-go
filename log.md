@@ -357,3 +357,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `new-places-to-eat-and-stay-johor-bahru-december-2026-toppen-foodland-jw-marriott`; file `go-site/internal/data/blog_jb_new_openings_20261220.go`. EN only.
 - Sources fetched 2026-12-20: Seth Lui (guide updated 1 Dec; Toppen Foodland updated 2 Dec), CJ.my, Rus Tourism News 2 Dec, Hospemag, eHotelier, Daniel's Food Diary 29 Nov, midvalleysouthkey.com tenant page. Toppen 15 Dec opening and Kumo 14 Nov date are single/pre-event sources: stated. Eatbook rejected (wrong address). Other topics checked first (RTS fares, school holidays, tidal flow, illegal rides, Visit Johor, MDAC) were already covered.
 - Cover: generated text cover, own work. vet/test ok, build.sh gate ok, deployed to Hetzner; live post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-21] content | Wrong passport or QR code at Singapore checkpoints: ICA year-end reminder (Daily blog)
+- Slug `wrong-passport-or-qr-code-singapore-checkpoints-year-end-2026-check-before-you-leave`; file `go-site/internal/data/blog_ica_wrong_qr_20261221.go`. EN only.
+- Sources fetched 2026-12-21: ICA media release 16 Nov 2026 (read in full); ICA QR-code page loaded only partly (only short points also in ICA search extracts used, stated in post). Business Today 403 unused. The Sun "stronger ringgit" item rejected (date unverifiable, likely 2025). JB NYE 2026 countdowns: no confirmed listing, not written. Deeper angle on one bullet of the 19 Nov year-end guide; cross-linked.
+- Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
