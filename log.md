@@ -362,3 +362,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `wrong-passport-or-qr-code-singapore-checkpoints-year-end-2026-check-before-you-leave`; file `go-site/internal/data/blog_ica_wrong_qr_20261221.go`. EN only.
 - Sources fetched 2026-12-21: ICA media release 16 Nov 2026 (read in full); ICA QR-code page loaded only partly (only short points also in ICA search extracts used, stated in post). Business Today 403 unused. The Sun "stronger ringgit" item rejected (date unverifiable, likely 2025). JB NYE 2026 countdowns: no confirmed listing, not written. Deeper angle on one bullet of the 19 Nov year-end guide; cross-linked.
 - Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-22] content | Christmas and New Year 2026 at the Causeway: ICA 18 Dec advisory (Daily blog)
+- Slug `christmas-new-year-2026-causeway-woodlands-tuas-ica-advisory-jb-long-weekends`; file `go-site/internal/data/blog_causeway_christmas_ny_20261222.go`. EN only.
+- Sources fetched 2026-12-22: Malay Mail/AsiaOne 2026-12-18 and 2026-12-08 (both read in full). ICA own 18 Dec release not read; the ICA page matching the headline is a 2022 release (unused); Business Today 403 (unused). No named peak days/hours or lanes in the advisory: stated. Other topics checked (JB NYE countdowns, RTS Link, visa changes) had no fresh verifiable item or were already covered.
+- Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog.
