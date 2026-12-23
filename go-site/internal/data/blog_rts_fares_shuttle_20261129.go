@@ -11,7 +11,7 @@ func init() {
 			Title:         "RTS Link Fares Expected in January 2027, Plus a Bukit Chagar Shuttle: What We Know",
 			Excerpt:       "A Johor state committee chairman said RTS Link fares should be announced in January 2027, about a month before opening. Also: a four-bus shuttle plan to Bukit Chagar station, and what is still unconfirmed. Checked 29 November 2026.",
 			Date:          "2026-11-29",
-			LastModified:  "2026-11-29",
+			LastModified:  "2026-12-23",
 			Category:      "Travel Tips",
 			Author:        "Pelangi Capsule Hostel",
 			ReadTime:      "4 min read",
@@ -20,6 +20,8 @@ func init() {
 			ImageAlt:      "Card reading RTS Link fares expected January 2027, Bukit Chagar shuttle plan, with a RM35 capsule from Pelangi Capsule Hostel",
 			InLanguage:    "en",
 			Content: `
+<p><strong>Update, 23 December 2026:</strong> the fare has now been announced: <a href="/blog/rts-link-fare-rm9-from-jb-s9-from-singapore-announced-december-2026">RM9 from JB, S$9 from Singapore</a>. The estimates below are out of date.</p>
+
 <h2>The Short Version</h2>
 <p>Johor state official <strong>Mohamad Fazli Mohamad Salleh</strong>, chairman of the State Public Works, Transport, Infrastructure and Communications Committee, said in the state assembly that <strong>RTS Link fares are expected to be announced in January 2027</strong>, about a month before passenger service starts. The fare structure is <strong>not final</strong>. We read two reports on 29 November 2026.</p>
 

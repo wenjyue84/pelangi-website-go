@@ -367,3 +367,8 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slug `christmas-new-year-2026-causeway-woodlands-tuas-ica-advisory-jb-long-weekends`; file `go-site/internal/data/blog_causeway_christmas_ny_20261222.go`. EN only.
 - Sources fetched 2026-12-22: Malay Mail/AsiaOne 2026-12-18 and 2026-12-08 (both read in full). ICA own 18 Dec release not read; the ICA page matching the headline is a 2022 release (unused); Business Today 403 (unused). No named peak days/hours or lanes in the advisory: stated. Other topics checked (JB NYE countdowns, RTS Link, visa changes) had no fresh verifiable item or were already covered.
 - Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to Hetzner; live post 200 + marker, cover 200, listed on /blog.
+
+## [2026-12-23] content | RTS Link fare announced: RM9 from JB, S$9 from Singapore (Daily blog)
+- Slugs `rts-link-fare-rm9-from-jb-s9-from-singapore-announced-december-2026` (EN), `xinshan-rts-jieyun-piaojia-rm9-s9-gongbu` (ZH), `tambang-rts-link-rm9-dari-jb-s9-dari-singapura` (MS); file `go-site/internal/data/blog_rts_fare_announced_20261223.go`. Update note added to the 29 Nov fare-estimate post.
+- Sources fetched 2026-12-23: The Star and Mothership, both 22 Dec 2026. Operator release unread; opening date and concession fares not stated (said in post).
+- Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to contabo-primary (md5 match); 3 posts + updated post 200 + marker, cover 200, check-blog-covers --live PASSED.
