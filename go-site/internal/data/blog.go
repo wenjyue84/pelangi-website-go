@@ -188,6 +188,7 @@ var BlogPosts = func() []BlogPost {
 <h2>Malaysia's Digital Arrival Card (MDAC): Do You Need One?</h2>
 <h3>Mandatory since 1 January 2024 — still required</h3>
 <p>Malaysia's Digital Arrival Card (MDAC) has been mandatory since 1 January 2024 and is still required for land-checkpoint crossings, including Woodlands-side CIQ (Bangunan Sultan Iskandar) and Tuas-side CIQ (Kompleks Sultan Abu Bakar). Submit it online within 3 days before you arrive, using Malaysia's official immigration portal — it takes a few minutes and there is no fee.</p>
+<p><strong>Update 24 December 2026:</strong> from 1 January 2027, Singapore passport holders must submit the MDAC too. <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">Read the new rule</a>.</p>
 <p><strong>Singapore citizens were announced as exempt from the MDAC at every entry point</strong> (Home Minister's announcement, December 2023; confirm on the official Immigration Department portal before you travel). Almost everyone else reading this guide is not: EP and S Pass holders, and every other nationality doing a visa run through JB, must complete the MDAC before crossing. Do it the night before, not at the checkpoint — filling it in on your phone while queueing at the border defeats the purpose.</p>
 
 <h2>Is Doing This Repeatedly Risky in 2026?</h2>
@@ -5970,6 +5971,7 @@ var BlogPosts = func() []BlogPost {
 
 <h2>Malaysia's Digital Arrival Card (MDAC): Don't Forget the Re-entry Side</h2>
 <p>Every route in this guide ends the same way: coming back into Malaysia. Malaysia's Digital Arrival Card (MDAC) has been mandatory since 1 January 2024 and still applies on re-entry, including at land checkpoints such as Bangunan Sultan Iskandar (Woodlands-side CIQ) and Kompleks Sultan Abu Bakar (Tuas-side CIQ) if your route brings you back through JB. Submit it online within 3 days before you arrive, on Malaysia's official immigration portal — it's free and takes a few minutes.</p>
+<p><strong>Update 24 December 2026:</strong> from 1 January 2027, Singapore passport holders must submit the MDAC too. <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">Read the new rule</a>.</p>
 <p><strong>Singapore citizens are exempt from the MDAC at every entry point.</strong> If you're not a Singapore citizen — which is most people doing any of the routes above — you need to complete it before every single re-entry, not just the first one.</p>
 
 <h2>Is Doing This Repeatedly Risky in 2026?</h2>

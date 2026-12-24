@@ -22,6 +22,7 @@ func init() {
 			InLanguage:    "en",
 			Content: `
 <h2>The Short Version</h2>
+<p><strong>Update 24 December 2026:</strong> from 1 January 2027, Singapore passport holders must submit the MDAC too. <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">Read the new rule</a>.</p>
 <p>Two online forms matter for a JB trip. <strong>Malaysia's MDAC</strong> (Malaysia Digital Arrival Card) is for foreign citizens entering Malaysia, and Singapore citizens are exempt. <strong>Singapore's SG Arrival Card (SGAC)</strong> is for travellers entering Singapore, but Singapore Citizens, Permanent Residents and Long-Term Pass holders are exempt <em>only</em> when they travel through the Woodlands and Tuas checkpoints. Both are normally submitted within <strong>3 days before arrival</strong>. We checked the official pages on 30 October 2026, and where a page did not say something we say so below.</p>
 
 <figure class="blog-figure"><img src="/images/blog/mdac-and-sg-arrival-card-jb-trip-checklist-2026.webp" alt="Card reading MDAC and SG Arrival Card checklist for a Johor Bahru trip, with a RM35 capsule from Pelangi Capsule Hostel" loading="lazy" width="1200" height="630"><figcaption>Two forms, two directions of travel.</figcaption></figure>
@@ -41,9 +42,10 @@ func init() {
 </ul>
 <p>Malaysian passport holders are not on ICA's exemption list, so a Malaysian going into Singapore for the day should expect to submit the SGAC. That is our reading of ICA's list, so confirm on ICA's page if you are unsure.</p>
 
+<p><strong>Update 24 December 2026:</strong> from 1 January 2027, Singapore passport holders must submit the MDAC too. <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">Read the new rule</a>.</p>
 <h2>Which Form for Which Traveller?</h2>
 <ul>
-  <li><strong>Singapore citizen, day trip to JB by land:</strong> no MDAC (exempt). Coming home through Woodlands or Tuas, no SGAC either.</li>
+  <li><strong>Singapore citizen, day trip to JB by land:</strong> no MDAC until 31 December 2026; <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">required from 1 January 2027</a>. Coming home through Woodlands or Tuas, no SGAC either.</li>
   <li><strong>Foreign visitor staying in JB, going to Singapore and back by land:</strong> MDAC for Malaysia and SGAC for Singapore. Each applies to the country you are entering, so a same-day round trip can mean a form for each direction. Check each official page for whether one submission covers a return trip, because the pages we read do not say.</li>
   <li><strong>Malaysian citizen going to Singapore:</strong> no MDAC (you are not a foreign citizen in Malaysia), SGAC for Singapore.</li>
 </ul>
@@ -60,7 +62,7 @@ func init() {
 <h3>Is the MDAC the same as a visa?</h3>
 <p>No. The notice describes it as an arrival card. Whether you also need a visa depends on your passport, so check the Malaysian immigration site (imi.gov.my).</p>
 <h3>Do Singaporeans need the MDAC for a day trip?</h3>
-<p>No. Citizens of Singapore are listed among the exemptions.</p>
+<p>Until 31 December 2026, no. From 1 January 2027, yes: see <a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">the new rule for Singapore passport holders</a>.</p>
 <h3>Can I submit it a week early?</h3>
 <p>The official wording is within three days before arrival, so wait until that window opens.</p>
 <h3>Do I pay to submit either form?</h3>

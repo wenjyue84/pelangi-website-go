@@ -45,7 +45,7 @@ func init() {
   <li><strong>The stages.</strong> The article says "in stages" but does not describe them, so we cannot say whether every land, air and sea entry point is covered on 1 January.</li>
   <li><strong>How early to submit.</strong> It only says "before arriving in Malaysia". We found no number of days in the two articles we read.</li>
   <li><strong>Whether the old MDAC website closes</strong>, and whether there is a fee or a penalty. None of these is stated.</li>
-  <li><strong>Singaporeans.</strong> Singapore is not named in the exemption list we read. Check your own requirement on the official Immigration Department site; do not rely on us.</li>
+  <li><strong>Singaporeans.</strong> Singapore is not named in the exemption list we read. Check your own requirement on the official Immigration Department site; do not rely on us. <strong>Update 24 December 2026:</strong> Singapore passport holders must submit the MDAC from 1 January 2027 (<a href="/blog/singapore-passport-holders-mdac-from-1-january-2027-johor-causeway">details</a>).</li>
   <li>An NST article dated August 2026 about priority clearance for MyNIISe QR users at BSI did not load its text for us, so we have not used it.</li>
 </ul>
 

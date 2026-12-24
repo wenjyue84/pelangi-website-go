@@ -372,3 +372,9 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Slugs `rts-link-fare-rm9-from-jb-s9-from-singapore-announced-december-2026` (EN), `xinshan-rts-jieyun-piaojia-rm9-s9-gongbu` (ZH), `tambang-rts-link-rm9-dari-jb-s9-dari-singapura` (MS); file `go-site/internal/data/blog_rts_fare_announced_20261223.go`. Update note added to the 29 Nov fare-estimate post.
 - Sources fetched 2026-12-23: The Star and Mothership, both 22 Dec 2026. Operator release unread; opening date and concession fares not stated (said in post).
 - Cover: generated text cover, own work. vet/test ok, build.sh ok, deployed to contabo-primary (md5 match); 3 posts + updated post 200 + marker, cover 200, check-blog-covers --live PASSED.
+
+## [2026-12-24] content | Singaporeans must submit MDAC from 1 January 2027 (Daily blog)
+- Slugs `singapore-passport-holders-mdac-from-1-january-2027-johor-causeway` (EN), `xinjiapo-huzhao-ruma-xu-tian-mdac-2027` (ZH), `pemegang-pasport-singapura-wajib-isi-mdac-mulai-1-januari-2027` (MS); file `go-site/internal/data/blog_mdac_singaporeans_20261224.go`. Update notes on older posts and /visa-run that said Singaporeans are exempt.
+- Sources fetched 2026-12-24: Straits Times report via ANN and Yahoo SG, Goody Feed. Agency's own post unread (stated in post).
+- Cover: CC0 photo (Commons Causeway_11.jpg). vet/test/build.sh ok; deployed to contabo-primary as deploy (md5 c61d56fe match); 3 posts 200 + marker, cover 200, check-blog-covers --live PASSED.
+- Deploy gotcha: ssh alias `contabo-primary` is root, so scp leaves a root-owned non-executable binary. Use `deploy@5.223.54.57` for scp and ssh.
