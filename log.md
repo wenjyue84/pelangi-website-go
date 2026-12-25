@@ -378,3 +378,10 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Sources fetched 2026-12-24: Straits Times report via ANN and Yahoo SG, Goody Feed. Agency's own post unread (stated in post).
 - Cover: CC0 photo (Commons Causeway_11.jpg). vet/test/build.sh ok; deployed to contabo-primary as deploy (md5 c61d56fe match); 3 posts 200 + marker, cover 200, check-blog-covers --live PASSED.
 - Deploy gotcha: ssh alias `contabo-primary` is root, so scp leaves a root-owned non-executable binary. Use `deploy@5.223.54.57` for scp and ssh.
+
+## [2026-12-25] content | KTMB extra CNY 2027 trains, tickets 29 December (Daily blog)
+- Slugs `ktmb-extra-cny-2027-trains-jb-sentral-ipoh-tickets-29-december` (EN), `ktmb-nongli-xinnian-2027-jiaban-huoche-jb-sentral-yibao-kaishou` (ZH), `ktmb-tambah-tren-tahun-baharu-cina-2027-jb-sentral-ipoh-tiket-29-disember` (MS); file `go-site/internal/data/blog_ktmb_cny_extra_trains_20261225.go`.
+- Sources fetched 2026-12-25: Malay Mail (Bernama) 24 Dec, MissLobang 23 Nov. NST body did not load; KTMB statement unread. Fares/times not stated.
+- Cover: Commons Class 94 ETS at Kempas Baru, *angys*, CC BY-SA 4.0.
+- Built from a temporary worktree (HEAD + previously deployed uncommitted edits + blog files), md5 197f4932. NOT deployed: the uncommitted 24 Dec 22:41-23:14 changes by another session (ari/bookings-sync 503, comments, contact form, rate-limit client IP, beds24, mcp, terms pages). A plain build.sh from the main tree would ship them.
+- Live: 3 posts 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
