@@ -87,3 +87,5 @@ Covers added 2026-11-04. Attribution-required rows (CC BY / CC BY-SA) must be cr
 | rts-link-fare-rm9-s9-announced-cover.webp | own work | own work, no third-party licence | generated text card (go-site/scripts/gen_blog_cover.py), 2026-12-23 |
 | singapore-passport-mdac-causeway-january-2027-cover.webp | https://commons.wikimedia.org/wiki/File:Causeway_11.jpg (Slleong) | CC0 1.0 | real photo, centre-cropped |
 | ktm-ets-kempas-baru-cny-2027-extra-trains-cover.webp | https://commons.wikimedia.org/wiki/File:Class_94_ETS_306_at_Kempas_Baru_KTM_Station_platform_(260705)_01.jpg (*angys*) | CC BY-SA 4.0 - credit "*angys*, CC BY-SA 4.0, via Wikimedia Commons"; cropped and resized | real photo |
+| puteri-harbour-new-year-eve-2027-johor-cover.webp | https://commons.wikimedia.org/wiki/File:Puteri_Harbour_Marina.jpg (Chongkian) | CC BY-SA 4.0 - credit "Chongkian, CC BY-SA 4.0, via Wikimedia Commons"; cropped and resized | real photo |
+| bsi-johor-immigration-outage-26-dec-2026-cover.webp | https://commons.wikimedia.org/wiki/File:Bangunan_Sultan_Iskandar_2.jpg (Slleong) | CC0; cropped and resized | real photo |
