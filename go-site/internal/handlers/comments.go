@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"crypto/subtle"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -10,13 +11,13 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"pelangi-website/internal/data"
 	"pelangi-website/internal/db"
 )
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
-// clientIP extracts the real client IP from X-Forwarded-For (set by Cloudflare)
-// or falls back to RemoteAddr.  Defined in middleware.go, shared here.
+// clientIP (the real client IP as set by the proxy) is defined in middleware.go.
 
 // ─── registration ─────────────────────────────────────────────────────────────
 
@@ -62,6 +63,10 @@ func (h *Handler) createComment(w http.ResponseWriter, r *http.Request) {
 	// Validation.
 	if slug == "" {
 		writeJSON(w, http.StatusBadRequest, commentCreateResp{Message: "Missing post slug."})
+		return
+	}
+	if data.GetPostBySlug(slug) == nil {
+		writeJSON(w, http.StatusNotFound, commentCreateResp{Message: "Post not found."})
 		return
 	}
 	if author == "" {
@@ -150,7 +155,7 @@ func (h *Handler) listComments(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, commentListResp{Comments: items})
 }
 
-// ─── DELETE /api/comments/{id}?token=ADMIN_TOKEN ──────────────────────────────
+// ─── DELETE /api/comments/{id} (Authorization: Bearer ADMIN_TOKEN) ────────────
 
 func (h *Handler) deleteComment(w http.ResponseWriter, r *http.Request) {
 	adminToken := os.Getenv("COMMENT_ADMIN_TOKEN")
@@ -158,7 +163,7 @@ func (h *Handler) deleteComment(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusForbidden, map[string]string{"error": "Admin token not configured."})
 		return
 	}
-	if r.URL.Query().Get("token") != adminToken {
+	if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+adminToken)) != 1 {
 		writeJSON(w, http.StatusForbidden, map[string]string{"error": "Invalid admin token."})
 		return
 	}

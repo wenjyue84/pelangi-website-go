@@ -2,14 +2,11 @@ package db
 
 import (
 	"context"
-	"sync"
+	"sync/atomic"
 	"time"
 )
 
-var (
-	commentsDDLOnce sync.Once
-	commentsDDLErr  error
-)
+var commentsDDLDone atomic.Bool
 
 // Comment mirrors the comments table row.
 type Comment struct {
@@ -23,25 +20,33 @@ type Comment struct {
 }
 
 // EnsureComments creates the comments table if absent.
-// Called lazily on first comment read/write.
+// Called lazily on first comment read/write. A failure is not remembered: the
+// next call tries again. The visitor's request ending does not cancel the setup.
 func EnsureComments(ctx context.Context) error {
 	d, err := DB()
 	if err != nil {
 		return err
 	}
-	commentsDDLOnce.Do(func() {
-		_, commentsDDLErr = d.ExecContext(ctx, `
-			CREATE TABLE IF NOT EXISTS comments (
-				id           SERIAL PRIMARY KEY,
-				post_slug    TEXT NOT NULL,
-				author_name  TEXT NOT NULL,
-				comment_text TEXT NOT NULL,
-				ip_address   TEXT NOT NULL,
-				created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-				is_deleted   BOOLEAN NOT NULL DEFAULT FALSE
-			)`)
-	})
-	return commentsDDLErr
+	if commentsDDLDone.Load() {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	_, err = d.ExecContext(ctx, `
+		CREATE TABLE IF NOT EXISTS comments (
+			id           SERIAL PRIMARY KEY,
+			post_slug    TEXT NOT NULL,
+			author_name  TEXT NOT NULL,
+			comment_text TEXT NOT NULL,
+			ip_address   TEXT NOT NULL,
+			created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			is_deleted   BOOLEAN NOT NULL DEFAULT FALSE
+		)`)
+	if err != nil {
+		return err
+	}
+	commentsDDLDone.Store(true)
+	return nil
 }
 
 // InsertComment inserts a new comment and returns its id and created_at.

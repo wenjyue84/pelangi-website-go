@@ -95,7 +95,8 @@ func (h *Handler) bookingsSyncPost(w http.ResponseWriter, r *http.Request) {
 }
 
 // bookingsSyncGet serves GET /api/bookings/sync?action=check&checkin=...&checkout=...&roomId=...
-// Returns availability for the requested room from Beds24 (or a placeholder if unconfigured).
+// Returns availability for the requested room from Beds24, or 503 when Beds24 is
+// unconfigured or gives no usable answer.
 func (h *Handler) bookingsSyncGet(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	if q.Get("action") != "check" {
@@ -113,11 +114,7 @@ func (h *Handler) bookingsSyncGet(w http.ResponseWriter, r *http.Request) {
 	apiKey := os.Getenv("BEDS24_API_KEY")
 	propID := os.Getenv("BEDS24_PROPERTY_ID")
 	if apiKey == "" || propID == "" {
-		if p := beds24Placeholder(checkin, checkout, roomID); p != nil {
-			writeJSON(w, http.StatusOK, p)
-		} else {
-			writeJSON(w, http.StatusNotFound, map[string]bool{"available": false})
-		}
+		writeAvailabilityUnknown(w)
 		return
 	}
 
@@ -134,11 +131,7 @@ func (h *Handler) bookingsSyncGet(w http.ResponseWriter, r *http.Request) {
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Get(baseURL + "/getAvailability?" + params.Encode())
 	if err != nil {
-		if p := beds24Placeholder(checkin, checkout, roomID); p != nil {
-			writeJSON(w, http.StatusOK, p)
-		} else {
-			writeJSON(w, http.StatusNotFound, map[string]bool{"available": false})
-		}
+		writeAvailabilityUnknown(w)
 		return
 	}
 	defer resp.Body.Close()
@@ -156,11 +149,7 @@ func (h *Handler) bookingsSyncGet(w http.ResponseWriter, r *http.Request) {
 		} `json:"roomtypes"`
 	}
 	if err := json.Unmarshal(raw, &apiResp); err != nil || len(apiResp.RoomTypes) == 0 {
-		if p := beds24Placeholder(checkin, checkout, roomID); p != nil {
-			writeJSON(w, http.StatusOK, p)
-		} else {
-			writeJSON(w, http.StatusNotFound, map[string]bool{"available": false})
-		}
+		writeAvailabilityUnknown(w)
 		return
 	}
 
@@ -186,32 +175,4 @@ func (h *Handler) bookingsSyncGet(w http.ResponseWriter, r *http.Request) {
 	}
 
 	writeJSON(w, http.StatusNotFound, map[string]bool{"available": false})
-}
-
-// beds24Placeholder returns fallback availability when Beds24 is unconfigured or
-// unreachable, mirroring beds24Client.placeholderAvailability in the TS codebase.
-// Returns nil if roomID is unknown.
-func beds24Placeholder(checkin, checkout, roomID string) map[string]any {
-	nights := 1
-	ci, e1 := time.Parse("2006-01-02", checkin)
-	co, e2 := time.Parse("2006-01-02", checkout)
-	if e1 == nil && e2 == nil && co.After(ci) {
-		nights = int(co.Sub(ci).Hours() / 24)
-	}
-	type room struct{ available, total, nightly int }
-	rooms := map[string]room{
-		"standard-capsule": {18, 18, 45},
-		"premium-capsule":  {6, 6, 35},
-	}
-	rm, ok := rooms[roomID]
-	if !ok {
-		return nil
-	}
-	return map[string]any{
-		"available":      true,
-		"availableUnits": rm.available,
-		"totalUnits":     rm.total,
-		"rate":           rm.nightly * nights,
-		"currency":       "MYR",
-	}
 }

@@ -80,6 +80,8 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{.GTMID}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   {{end}}
 
+  {{template "cookieBanner" .}}
+
   <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-100 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:bg-amber-700 focus:text-white focus:rounded-lg focus:font-medium focus:shadow-lg">Skip to main content</a>
 
   {{if .BannerHTML}}
@@ -120,7 +122,9 @@
     function setCookie(val){document.cookie='googtrans='+val+';path=/';document.cookie='googtrans='+val+';path=/;domain='+host();var p=host().split('.');if(p.length>1){document.cookie='googtrans='+val+';path=/;domain=.'+p.slice(-2).join('.');}}
     function clearCookie(){var e='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';document.cookie='googtrans'+e;document.cookie='googtrans'+e+';domain='+host();var p=host().split('.');if(p.length>1){document.cookie='googtrans'+e+';domain=.'+p.slice(-2).join('.');}}
     window.setSiteLang=function(lang){if(lang==='en'){clearCookie();}else{setCookie('/en/'+lang);}try{localStorage.setItem('pelangi-lang',lang);}catch(e){}location.reload();};
-    function sync(){var cur=currentLang();var lbl=document.querySelector('[data-lang-label]');if(lbl)lbl.textContent=shortMap(cur);document.querySelectorAll('[data-lang-opt]').forEach(function(b){var on=b.getAttribute('data-lang-opt')===cur;b.setAttribute('aria-current',on?'true':'false');b.classList.toggle('font-semibold',on);b.classList.toggle('text-amber-700',on);});}
+    // A written version of the page beats machine translation: go there, untranslated.
+    window.pickLang=function(lang,path){if(!path){window.setSiteLang(lang);return;}clearCookie();try{localStorage.setItem('pelangi-lang',lang);}catch(e){}location.href=path;};
+    function sync(){var cur=currentLang();if(cur==='en'){var page=document.documentElement.lang;if(page==='zh-CN'||page==='ms')cur=page;}var lbl=document.querySelector('[data-lang-label]');if(lbl)lbl.textContent=shortMap(cur);document.querySelectorAll('[data-lang-opt]').forEach(function(b){var on=b.getAttribute('data-lang-opt')===cur;b.setAttribute('aria-current',on?'true':'false');b.classList.toggle('font-semibold',on);b.classList.toggle('text-amber-700',on);});}
     if(document.readyState!=='loading')sync();else document.addEventListener('DOMContentLoaded',sync);
     if(currentLang()!=='en'){var s=document.createElement('script');s.src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.defer=true;document.head.appendChild(s);}
   })();
@@ -142,7 +146,7 @@
     try{if(localStorage.getItem(k))return;}catch(e){}
     var label=target==='zh'?'阅读中文版 →':'Baca dalam Bahasa Malaysia →';
     var closeLbl=target==='zh'?'关闭':'Tutup';
-    var bar=document.createElement('div');
+    var bar=document.createElement('div');bar.className='lang-pill';
     bar.setAttribute('role','region');bar.setAttribute('aria-label',label);
     bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:5rem;z-index:70;display:flex;align-items:center;gap:.75rem;max-width:calc(100vw - 2rem);padding:.5rem .35rem .5rem 1rem;border-radius:9999px;background:#1c1917;color:#fafaf9;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:.8125rem;line-height:1.2';
     var a=document.createElement('a');a.href=url;a.textContent=label;a.style.cssText='color:inherit;text-decoration:none;font-weight:600;white-space:nowrap';

@@ -49,12 +49,19 @@
         var n = d.availableCount;
         if (typeof n !== "number") return;
         var text;
+        var lang = document.documentElement.lang;
         if (n <= 0) {
-          text = "Fully booked tonight — check other dates";
+          text = lang === "zh-CN" ? "今晚已满房，请查看其他日期"
+            : lang === "ms" ? "Penuh malam ini — semak tarikh lain"
+            : "Fully booked tonight — check other dates";
         } else if (n <= 8) {
-          text = "Only " + n + " pod" + (n === 1 ? "" : "s") + " left tonight — at RM35";
+          text = lang === "zh-CN" ? "今晚仅剩 " + n + " 个舱位（RM35）"
+            : lang === "ms" ? "Tinggal " + n + " kapsul malam ini — RM35"
+            : "Only " + n + " pod" + (n === 1 ? "" : "s") + " left tonight — at RM35";
         } else {
-          text = n + " pods available tonight — at RM35";
+          text = lang === "zh-CN" ? "今晚还有 " + n + " 个舱位（RM35）"
+            : lang === "ms" ? n + " kapsul tersedia malam ini — RM35"
+            : n + " pods available tonight — at RM35";
         }
         for (var i = 0; i < slots.length; i++) {
           slots[i].textContent = text;

@@ -170,7 +170,7 @@ var msNav = []NavLink{
 	{"/gallery", "Galeri"},
 	{"/blog", "Blog"},
 	{"/#community", "Komuniti"},
-	{"/contact", "Lokasi"},
+	{"/ms/contact", "Lokasi"},
 	{"/ms/check-in", "Panduan Daftar Masuk"},
 }
 
@@ -235,7 +235,7 @@ type HomePage struct {
 }
 
 const homeDescription = "Experience Japanese-style capsule accommodation in Taman Pelangi, Johor Bahru. " +
-	"Budget-friendly hostel — RM35/night, or RM30 your first night as a new guest booking direct on our website — with free WiFi, 24/7 access, hot showers, and personal lockers. " +
+	"Budget-friendly hostel — RM35/night; new guests booking direct on our website pay RM30 for the first night — with free WiFi, 24/7 access, hot showers, and personal lockers. " +
 	"Perfect base for Singapore day trips - just 30 minutes from the border."
 
 // ogLocale maps an <html lang> code to an Open Graph og:locale value.
@@ -260,8 +260,8 @@ func (h *Handler) base(title, description, canonical, lang string, nav []NavLink
 		FestivalGreeting: fest.Greeting,
 		FestivalPreview:  fest.Preview,
 		FestivalTable:    fest.Table,
-		Title:         title,
-		Description:   description,
+		Title:         seoTitle(title),
+		Description:   seoDescription(description, lang),
 		Canonical:     canonical,
 		GTMID:         h.gtmID,
 		Lang:          lang,

@@ -5,6 +5,8 @@ import "net/http"
 func init() {
 	registerPage(func(h *Handler, mux *http.ServeMux) {
 		mux.HandleFunc("GET /terms", h.terms)
+		// The old site's page was never ported; temporary, so it can come back.
+		mux.Handle("GET /safety-guidelines", http.RedirectHandler("/terms#online-safety", http.StatusFound))
 	})
 }
 

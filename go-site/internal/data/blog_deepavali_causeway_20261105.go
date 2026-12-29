@@ -8,10 +8,10 @@ func init() {
 	posts := []BlogPost{
 		{
 			Slug:          "deepavali-long-weekend-2026-causeway-delays-woodlands-outage",
-			Title:         "Deepavali Long Weekend 2026: Causeway Delays, the Woodlands Power Outage and How to Plan",
-			Excerpt:       "Singapore's ICA expects heavy traffic at Woodlands and Tuas from Friday 6 to Monday 9 November 2026, with tighter security checks, and a power outage at Woodlands Checkpoint jammed the Causeway on 4 November. What the sources say, what they do not, and practical tips for crossing from JB. Checked 5 November 2026.",
+			Title:         "Deepavali Long Weekend 2026: Causeway Delays, the 4 November Jam and How to Plan",
+			Excerpt:       "Singapore's ICA expects heavy traffic at Woodlands and Tuas from Friday 6 to Monday 9 November 2026, with tighter security checks, and a heavy Causeway jam on 4 November was first reported as a power outage, which ICA says did not happen (correction added 14 November). What the sources say, what they do not, and practical tips for crossing from JB. Checked 5 November 2026.",
 			Date:          "2026-11-05",
-			LastModified:  "2026-11-05",
+			LastModified:  "2026-11-14",
 			Category:      "Travel Tips",
 			Author:        "Pelangi Capsule Hostel",
 			ReadTime:      "5 min read",
@@ -21,7 +21,7 @@ func init() {
 			InLanguage:    "en",
 			Content: `
 <h2>The Short Version</h2>
-<p>Singapore's Immigration &amp; Checkpoints Authority (ICA) has published an advisory for the <strong>Deepavali long weekend, Friday 6 to Monday 9 November 2026</strong>, expecting heavy traffic at the Woodlands and Tuas land checkpoints. Separately, The Star reported on <strong>4 November</strong> that a <strong>power outage at Woodlands Checkpoint</strong> caused a major jam on roads into Johor Bahru. If you cross this weekend, expect long waits both ways and leave extra time. We read both sources on 5 November 2026; this is not an official notice.</p>
+<p>Singapore's Immigration &amp; Checkpoints Authority (ICA) has published an advisory for the <strong>Deepavali long weekend, Friday 6 to Monday 9 November 2026</strong>, expecting heavy traffic at the Woodlands and Tuas land checkpoints. Separately, a major jam hit roads into Johor Bahru on <strong>4 November</strong>. <strong>Correction, 14 November 2026:</strong> The Star first reported it as a power outage at Woodlands Checkpoint, but ICA says there was no power outage; see <a href="/blog/causeway-4-november-2026-jam-no-power-outage-ica-says-jb">our correction post</a>. If you cross this weekend, expect long waits both ways and leave extra time. We read both sources on 5 November 2026; this is not an official notice.</p>
 
 <h2>What ICA Says for 6-9 November</h2>
 <ul>
@@ -37,8 +37,8 @@ func init() {
 </ul>
 <p>Source: <a href="https://www.ica.gov.sg/about-ica/news-and-publications/media-room/heavy-traffic-expected-at-land-checkpoints-during-upcoming-deepavali-long-weekend" rel="noopener">ICA advisory</a>, checked 5 November 2026. The page shows conflicting dates (1 November in the heading, "last updated" 2 November at the top, 30 October at the bottom), so look at the page itself for the latest version. A Malay Mail report of 1 November 2026 carries the same warning; we could not open it, so we are not quoting it.</p>
 
-<h2>The Woodlands Power Outage, 4 November</h2>
-<p>The Star (4 November 2026) reported a large power outage at the Woodlands Checkpoint on the Singapore side, starting around midday Singapore time, that jammed most major roads leading to the Malaysian checkpoint. Key points from the report:</p>
+<h2>The 4 November Jam (Correction: ICA Denies a Power Outage)</h2>
+<p><strong>Correction, 14 November 2026:</strong> ICA told Mothership (5 November 2026) that no power outage was experienced at Woodlands Checkpoint on 4 November. Details are in <a href="/blog/causeway-4-november-2026-jam-no-power-outage-ica-says-jb">our correction post</a>. The text below is what The Star first reported on 4 November, kept for the record. It reported a large power outage at the Woodlands Checkpoint on the Singapore side, starting around midday Singapore time, that jammed most major roads leading to the Malaysian checkpoint. Key points from the report:</p>
 <ul>
   <li>The cause of the outage was not known at press time. An official also said a breakdown of a Singapore-bound lorry made things worse.</li>
   <li>Counters at the Sultan Iskandar Building (BSI) were operating at optimum level, and extra lanes were opened to speed up immigration checks.</li>
@@ -47,7 +47,7 @@ func init() {
   <li>At press time, the reported travel time was <strong>32 minutes into JB</strong> and <strong>1 hour 10 minutes from JB into Singapore</strong>.</li>
   <li>ICA's Facebook post, as relayed by the paper, told travellers entering Singapore via Woodlands to expect delays, and noted two broken-down vehicles near the Causeway border blocking one of three lanes.</li>
 </ul>
-<p>Source: <a href="https://www.thestar.com.my/news/nation/2026/11/04/power-outage-at-woodlands-checkpoint-triggers-massive-causeway-gridlock" rel="noopener">The Star, 4 November 2026</a>, checked 5 November 2026. We do not know whether the outage has been fully resolved; check live conditions on the day.</p>
+<p>Source: <a href="https://www.thestar.com.my/news/nation/2026/11/04/power-outage-at-woodlands-checkpoint-triggers-massive-causeway-gridlock" rel="noopener">The Star, 4 November 2026</a>, checked 5 November 2026. Check live conditions on the day.</p>
 
 <h2>Practical Tips From the Hostel Desk</h2>
 <ul>
@@ -67,8 +67,8 @@ func init() {
 <p>Friday 6 to Monday 9 November 2026, the Deepavali long weekend in Singapore.</p>
 <h3>What time is the worst?</h3>
 <p>The ICA page we read does not give peak hours for this weekend. It suggests early morning or late night travel.</p>
-<h3>Was the Woodlands outage fixed?</h3>
-<p>The report we read (4 November) did not say. Check ICA's social accounts and One Motoring for live updates.</p>
+<h3>Was there a power outage at Woodlands on 4 November?</h3>
+<p>ICA says no. It cites planned electrical maintenance and two lorry breakdowns instead. See <a href="/blog/causeway-4-november-2026-jam-no-power-outage-ica-says-jb">the correction post</a>.</p>
 <h3>Do I need an arrival card for Singapore?</h3>
 <p>Yes. ICA says the SG Arrival Card must be submitted within 3 days before arrival, through MyICA.</p>
 `,

@@ -7,14 +7,14 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Home",
+      "name": {{.T.crumbHome}},
       "item": "https://pelangicapsulehostel.com"
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Contact",
-      "item": "https://pelangicapsulehostel.com/contact"
+      "name": {{.T.crumbContact}},
+      "item": {{.Canonical}}
     }
   ]
 }
@@ -31,11 +31,10 @@
          ============================================================ -->
     <section aria-labelledby="contact-form-heading" class="section-padding bg-stone-50 dark:bg-stone-950">
       <div class="container-custom max-w-2xl">
-        <p class="section-label">Get in Touch</p>
-        <h2 id="contact-form-heading" class="section-heading mb-4">Send Us an Inquiry</h2>
+        <p class="section-label">{{.T.eyebrow}}</p>
+        <h2 id="contact-form-heading" class="section-heading mb-4">{{.T.heading}}</h2>
         <p class="text-stone-600 dark:text-stone-400 mb-10">
-          Have questions about rooms, rates, or your stay? Fill out the form
-          below and we&apos;ll get back to you within 24 hours.
+          {{.T.intro}}
         </p>
 
         <!-- Success / error banner (populated by JS after POST) -->
@@ -54,7 +53,7 @@
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="contact-name" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Name <span class="text-red-500">*</span>
+                {{.T.name}} <span class="text-red-500">*</span>
               </label>
               <input
                 id="contact-name"
@@ -63,14 +62,14 @@
                 required
                 aria-required="true"
                 autocomplete="name"
-                placeholder="Your full name"
+                placeholder="{{.T.namePh}}"
                 class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus-visible:border-amber-500 transition-colors"
               />
               <p id="contact-name-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
             </div>
             <div>
               <label for="contact-email" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Email <span class="text-red-500">*</span>
+                {{.T.email}} <span class="text-red-500">*</span>
               </label>
               <input
                 id="contact-email"
@@ -83,7 +82,7 @@
                 placeholder="you@example.com"
                 class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus-visible:border-amber-500 transition-colors"
               />
-              <p id="contact-email-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">e.g. name@example.com</p>
+              <p id="contact-email-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">{{.T.emailHint}}</p>
               <p id="contact-email-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
             </div>
           </div>
@@ -91,7 +90,7 @@
           <!-- Phone -->
           <div>
             <label for="contact-phone" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-              Phone
+              {{.T.phone}}
             </label>
             <input
               id="contact-phone"
@@ -102,7 +101,7 @@
               placeholder="+60 12-345 6789"
               class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus-visible:border-amber-500 transition-colors"
             />
-            <p id="contact-phone-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">Include country code, e.g. +60 12-345 6789</p>
+            <p id="contact-phone-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">{{.T.phoneHint}}</p>
             <p id="contact-phone-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
           </div>
 
@@ -110,7 +109,7 @@
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="contact-checkin" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Check-in Date
+                {{.T.checkIn}}
               </label>
               <input
                 id="contact-checkin"
@@ -120,12 +119,12 @@
                 autocomplete="off"
                 class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 focus-visible:border-amber-500 transition-colors"
               />
-              <p id="contact-checkin-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">Select a date in DD/MM/YYYY format</p>
+              <p id="contact-checkin-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">{{.T.checkInHint}}</p>
               <p id="contact-checkin-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
             </div>
             <div>
               <label for="contact-checkout" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-                Check-out Date
+                {{.T.checkOut}}
               </label>
               <input
                 id="contact-checkout"
@@ -135,7 +134,7 @@
                 autocomplete="off"
                 class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 focus-visible:border-amber-500 transition-colors"
               />
-              <p id="contact-checkout-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">Must be after your check-in date</p>
+              <p id="contact-checkout-hint" class="mt-1 text-xs text-stone-400 dark:text-stone-500">{{.T.checkOutHint}}</p>
               <p id="contact-checkout-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
             </div>
           </div>
@@ -143,7 +142,7 @@
           <!-- Number of guests -->
           <div>
             <label for="contact-guests" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-              Number of Guests
+              {{.T.guests}}
             </label>
             <input
               id="contact-guests"
@@ -151,7 +150,7 @@
               type="number"
               min="1"
               max="20"
-              placeholder="e.g. 2"
+              placeholder="{{.T.guestsPh}}"
               class="w-full sm:w-40 rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus-visible:border-amber-500 transition-colors"
             />
           </div>
@@ -159,7 +158,7 @@
           <!-- Message -->
           <div>
             <label for="contact-message" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1.5">
-              Message <span class="text-red-500">*</span>
+              {{.T.message}} <span class="text-red-500">*</span>
             </label>
             <textarea
               id="contact-message"
@@ -167,7 +166,7 @@
               required
               aria-required="true"
               rows="5"
-              placeholder="Tell us about your travel plans or any questions you have..."
+              placeholder="{{.T.messagePh}}"
               class="w-full rounded-xl border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-800 px-4 py-3 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus-visible:border-amber-500 transition-colors resize-y"
             ></textarea>
             <p id="contact-message-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400"></p>
@@ -175,11 +174,19 @@
 
           <!-- Cloudflare Turnstile CAPTCHA -->
           <div>
-            <div class="cf-turnstile" data-sitekey="0x4AAAAAABkMTDfKBBJoX2rA" data-theme="light" data-size="normal"></div>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAABkMTDfKBBJoX2rA" data-theme="light" data-size="normal" data-error-callback="contactTurnstileError"></div>
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
             <!-- Hidden field populated by Turnstile callback -->
             <input type="hidden" name="cf-turnstile-response" id="cf-turnstile-response" />
-            <p id="contact-turnstile-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400">Please complete the security check.</p>
+            <p id="contact-turnstile-error" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400">{{.T.errCheck}}</p>
+            <!-- Shown when the widget never rendered (blocked or offline) -->
+            <div id="contact-turnstile-failed" role="alert" class="hidden mt-1 text-sm text-red-600 dark:text-red-400">
+              <p>{{.T.checkFailed}}</p>
+              <p class="mt-2 flex flex-wrap gap-4">
+                <button type="button" onclick="location.reload()" class="underline font-medium">{{.T.reload}}</button>
+                <a href="https://wa.me/60103084289" target="_blank" rel="noopener noreferrer" class="underline font-medium">{{.T.whatsapp}}</a>
+              </p>
+            </div>
           </div>
 
           <!-- Terms & Conditions agreement -->
@@ -193,8 +200,8 @@
               class="mt-1 h-4 w-4 rounded border-stone-400 dark:border-stone-600 accent-amber-700"
             />
             <label for="contact-terms" class="text-sm text-stone-600 dark:text-stone-400">
-              I agree to the
-              <a href="/terms" target="_blank" class="text-amber-700 dark:text-amber-400 underline hover:text-amber-800 dark:hover:text-amber-300">Terms and Conditions</a>
+              {{.T.agree}}
+              <a href="{{.T.termsHref}}" target="_blank" class="text-amber-700 dark:text-amber-400 underline hover:text-amber-800 dark:hover:text-amber-300">{{.T.terms}}</a>
               <span class="text-red-500">*</span>
             </label>
           </div>
@@ -205,7 +212,7 @@
             id="contact-submit"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-amber-700 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
           >
-            Review &amp; Send
+            {{.T.submit}}
           </button>
         </form>
       </div>
@@ -222,7 +229,7 @@
             <div class="shrink-0">
               <img
                 src="/images/duitnow-qr.png"
-                alt="DuitNow QR code for Pelangi Capsule Hostel"
+                alt="{{.T.duitAlt}}"
                 width="128"
                 height="128"
                 class="rounded-xl border border-stone-200 dark:border-stone-600"
@@ -231,13 +238,13 @@
             <!-- Info -->
             <div>
               <h3 id="duitnow-compact-heading" class="font-semibold text-stone-900 dark:text-stone-100 mb-1">
-                Pay via DuitNow QR
+                {{.T.duitHeading}}
               </h3>
               <p class="text-sm text-stone-600 dark:text-stone-400 mb-2">
-                Scan with any Malaysian banking app or e-wallet. Works with Maybank, CIMB, Touch &apos;n Go, Boost, GrabPay, and 40+ others.
+                {{.T.duitText}}
               </p>
               <p class="text-xs text-stone-500 dark:text-stone-500">
-                DuitNow QR is Malaysia&apos;s national interoperable QR payment standard by PayNet.
+                {{.T.duitNote}}
               </p>
             </div>
           </div>
@@ -249,8 +256,7 @@
     <section class="py-6 container-custom">
       <div class="max-w-2xl mx-auto">
         <p class="text-xs text-stone-500 dark:text-stone-400 text-center">
-          All quoted room rates are subject to Tourism Tax (TTx) RM10/room/night for non-Malaysian guests, as required by Malaysian law.
-          Tax rates are subject to change per Malaysian government regulation.
+          {{.T.tax}}
         </p>
       </div>
     </section>
@@ -264,9 +270,9 @@
 
           <!-- Content — DOM-first for screen reader logical sequence (WCAG SC 1.3.2) -->
           <div class="lg:order-2">
-            <p class="section-label">Location</p>
+            <p class="section-label">{{.T.location}}</p>
             <h2 class="section-heading mb-8">
-              Find Us in<br />Taman Pelangi
+              {{.T.findUs}}<br />Taman Pelangi
             </h2>
 
             <!-- Address Card -->
@@ -281,7 +287,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="font-semibold text-stone-900 dark:text-stone-100 mb-2">Address</h3>
+                  <h3 class="font-semibold text-stone-900 dark:text-stone-100 mb-2">{{.T.address}}</h3>
                   <p class="text-stone-600 dark:text-stone-400 leading-relaxed">
                     26A, <span lang="ms">Jalan Perang</span>,<br />
                     <span lang="ms">Taman Pelangi</span>,<br />
@@ -294,7 +300,7 @@
 
             <!-- Nearby Places -->
             <div class="mb-8">
-              <h3 class="text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 mb-4">What&apos;s Nearby</h3>
+              <h3 class="text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 mb-4">{{.T.nearby}}</h3>
               <div class="grid sm:grid-cols-2 gap-3">
 
                 <div class="flex items-center gap-3 p-3 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-100 dark:border-stone-700">
@@ -305,7 +311,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">Pelangi Leisure Mall</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">2 min walk</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.walk2}}</div>
                   </div>
                 </div>
 
@@ -317,7 +323,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">7-Eleven</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">1 min walk</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.walk1}}</div>
                   </div>
                 </div>
 
@@ -328,8 +334,8 @@
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">Bus Stop</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">Steps away</div>
+                    <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">{{.T.busStop}}</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.stepsAway}}</div>
                   </div>
                 </div>
 
@@ -341,7 +347,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">JB Sentral</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">10 min drive</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.drive10}}</div>
                   </div>
                 </div>
 
@@ -353,7 +359,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">CIQ Border</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">15 min drive</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.drive15}}</div>
                   </div>
                 </div>
 
@@ -365,7 +371,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="text-sm font-medium text-stone-800 dark:text-stone-200 truncate">AEON Tebrau</div>
-                    <div class="text-xs text-stone-500 dark:text-stone-400">10 min drive</div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">{{.T.drive10}}</div>
                   </div>
                 </div>
 
@@ -383,7 +389,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                   d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
-              Get Directions
+              {{.T.directions}}
             </a>
           </div>
 
@@ -398,7 +404,7 @@
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               class="absolute inset-0"
-              title="Pelangi Capsule Hostel map — 26A Jalan Perang, Taman Pelangi, Johor Bahru"
+              title="{{.T.mapTitle}}"
             ></iframe>
           </div>
 
@@ -414,8 +420,20 @@
 (function () {
   "use strict";
 
-  // Set date input min to today (replaces JSX {today} prop)
-  var today = new Date().toISOString().split("T")[0];
+  var T = {{.T}};
+  var turnstileFailed = false;
+  window.contactTurnstileError = function () { turnstileFailed = true; showTurnstileFailed(); };
+  function showTurnstileFailed() {
+    showError("contact-turnstile-error", null);
+    document.getElementById("contact-turnstile-failed").classList.remove("hidden");
+  }
+  // Turnstile adds its own hidden input to the box once it has rendered.
+  function turnstileRendered() {
+    return !turnstileFailed && !!document.querySelector('.cf-turnstile input[name="cf-turnstile-response"]');
+  }
+
+  // Set date input min to today in Malaysia, UTC+8 (replaces JSX {today} prop)
+  var today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().split("T")[0];
   var ci = document.getElementById("contact-checkin");
   var co = document.getElementById("contact-checkout");
   if (ci) ci.min = today;
@@ -423,15 +441,15 @@
 
   // ── Inline validation helpers ─────────────────────────────────────────────
   function validateEmail(email) {
-    if (!email.trim()) return "Please enter your email address (e.g. you@example.com).";
-    if (!email.includes("@")) return "It looks like '@' is missing. Did you mean " + email.trim() + "@gmail.com?";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address (e.g. you@example.com).";
+    if (!email.trim()) return T.errEmail;
+    if (!email.includes("@")) return T.errEmailNoAt.replace("%s", email.trim());
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return T.errEmailBad;
     return null;
   }
   function validatePhone(phone) {
     if (!phone.trim()) return null;
     var digits = phone.replace(/\D/g, "");
-    if (digits.length < 8 || digits.length > 15) return "Please enter a valid phone number with country code (e.g. +60 12-345 6789).";
+    if (digits.length < 8 || digits.length > 15) return T.errPhone;
     return null;
   }
   function showError(id, msg) {
@@ -451,13 +469,13 @@
 
   function buildReviewPanel(data) {
     var rows = [
-      ["Name", data.name],
-      ["Email", data.email],
-      data.phone ? ["Phone", data.phone] : null,
-      data.checkIn ? ["Check-in", data.checkIn] : null,
-      data.checkOut ? ["Check-out", data.checkOut] : null,
-      data.guests ? ["Guests", data.guests] : null,
-      ["Message", data.message],
+      [T.name, data.name],
+      [T.email, data.email],
+      data.phone ? [T.phone, data.phone] : null,
+      data.checkIn ? [T.rowCheckIn, data.checkIn] : null,
+      data.checkOut ? [T.rowCheckOut, data.checkOut] : null,
+      data.guests ? [T.rowGuests, data.guests] : null,
+      [T.message, data.message],
     ].filter(Boolean);
 
     var dlHtml = rows.map(function(r) {
@@ -467,12 +485,12 @@
     var panel = document.createElement("div");
     panel.id = "contact-review-panel";
     panel.className = "rounded-2xl border border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-6 space-y-4";
-    panel.innerHTML = '<h3 class="font-display text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">Review Your Inquiry</h3>'
-      + '<p class="text-sm text-stone-600 dark:text-stone-400 mb-4">Please confirm the details below are correct before submitting.</p>'
+    panel.innerHTML = '<h3 class="font-display text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">' + T.reviewHeading + '</h3>'
+      + '<p class="text-sm text-stone-600 dark:text-stone-400 mb-4">' + T.reviewIntro + '</p>'
       + '<dl class="space-y-3 text-sm">' + dlHtml + '</dl>'
       + '<div class="flex gap-3 pt-4 border-t border-amber-200 dark:border-amber-700">'
-      + '<button type="button" id="contact-edit-btn" class="rounded-xl border border-stone-300 dark:border-stone-600 px-6 py-3 text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Edit</button>'
-      + '<button type="button" id="contact-confirm-btn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-700 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">Confirm &amp; Send</button>'
+      + '<button type="button" id="contact-edit-btn" class="rounded-xl border border-stone-300 dark:border-stone-600 px-6 py-3 text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">' + T.edit + '</button>'
+      + '<button type="button" id="contact-confirm-btn" class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-700 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">' + escHtml(T.confirm) + '</button>'
       + '</div>';
     return panel;
   }
@@ -501,25 +519,29 @@
 
       var hasErrors = false;
 
-      if (!name) { showError("contact-name-error", "Please enter your full name."); hasErrors = true; }
+      if (!name) { showError("contact-name-error", T.errName); hasErrors = true; }
       var emailErr = validateEmail(email);
       if (emailErr) { showError("contact-email-error", emailErr); hasErrors = true; }
       var phoneErr = validatePhone(phone);
       if (phoneErr) { showError("contact-phone-error", phoneErr); hasErrors = true; }
 
       if (checkIn) {
-        var today2 = new Date(); today2.setHours(0,0,0,0);
         var ci2 = new Date(checkIn);
-        if (isNaN(ci2.getTime())) { showError("contact-checkin-error", "Please enter a valid date."); hasErrors = true; }
-        else if (ci2 < today2) { showError("contact-checkin-error", "Check-in date cannot be in the past."); hasErrors = true; }
+        if (isNaN(ci2.getTime())) { showError("contact-checkin-error", T.errDate); hasErrors = true; }
+        else if (checkIn < today) { showError("contact-checkin-error", T.errPast); hasErrors = true; }
       }
       if (checkOut) {
         var co2 = new Date(checkOut);
-        if (isNaN(co2.getTime())) { showError("contact-checkout-error", "Please enter a valid date."); hasErrors = true; }
-        else if (checkIn && new Date(checkIn) >= co2) { showError("contact-checkout-error", "Check-out date must be after your check-in date."); hasErrors = true; }
+        if (isNaN(co2.getTime())) { showError("contact-checkout-error", T.errDate); hasErrors = true; }
+        else if (checkIn && new Date(checkIn) >= co2) { showError("contact-checkout-error", T.errOrder); hasErrors = true; }
       }
-      if (!message) { showError("contact-message-error", "Please enter a message describing your inquiry."); hasErrors = true; }
-      if (!token) { showError("contact-turnstile-error", "Please complete the security check."); hasErrors = true; }
+      if (!message) { showError("contact-message-error", T.errMessage); hasErrors = true; }
+      document.getElementById("contact-turnstile-failed").classList.add("hidden");
+      if (!token) {
+        if (turnstileRendered()) showError("contact-turnstile-error", T.errCheck);
+        else showTurnstileFailed();
+        hasErrors = true;
+      }
 
       if (hasErrors) return;
 
@@ -536,30 +558,44 @@
       document.getElementById("contact-confirm-btn").addEventListener("click", function () {
         var confirmBtn = document.getElementById("contact-confirm-btn");
         confirmBtn.disabled = true;
-        confirmBtn.textContent = "Sending…";
+        confirmBtn.textContent = T.sending;
 
         fetch("/api/contact", { method: "POST", body: new FormData(form) })
           .then(function (res) {
+            // Failures also arrive as HTTP 200, with success:false in the body.
+            return res.json().catch(function () { return {}; }).then(function (d) {
+              return { ok: res.ok && d.success === true, message: d.message, fieldErrors: d.fieldErrors || {} };
+            });
+          })
+          .then(function (result) {
             reviewPanel.remove(); reviewPanel = null;
             form.style.display = "";
-            if (res.ok) {
+            if (result.ok) {
               // Success banner
               form.style.display = "none";
               statusEl.className = "rounded-2xl bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 p-8 text-center mb-6";
               statusEl.innerHTML = '<div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center mx-auto mb-4">'
                 + '<svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>'
-                + '<p class="text-green-800 dark:text-green-300 text-lg font-medium mb-2">Inquiry Sent!</p>'
-                + '<p class="text-green-700 dark:text-green-400 text-sm">We\'ll respond within 24 hours.</p>';
+                + '<p class="text-green-800 dark:text-green-300 text-lg font-medium mb-2">' + T.sentTitle + '</p>'
+                + '<p class="text-green-700 dark:text-green-400 text-sm">' + escHtml(T.sentText) + '</p>';
             } else {
               statusEl.className = "text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-6";
-              statusEl.textContent = "Something went wrong. Please try again or contact us directly via WhatsApp.";
+              // The server answers in English; the other languages show their own text.
+              var english = document.documentElement.lang.indexOf("en") === 0;
+              statusEl.textContent = (english && result.message) || T.errSend;
+              if (english) Object.keys(result.fieldErrors).forEach(function (k) {
+                showError("contact-" + k.toLowerCase() + "-error", result.fieldErrors[k]);
+              });
+              // The security token works once; a retry needs a new one.
+              if (window.turnstile) window.turnstile.reset();
             }
           })
           .catch(function () {
             if (reviewPanel) { reviewPanel.remove(); reviewPanel = null; }
             form.style.display = "";
             statusEl.className = "text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-3 mb-6";
-            statusEl.textContent = "Network error. Please check your connection and try again.";
+            statusEl.textContent = T.errNetwork;
+            if (window.turnstile) window.turnstile.reset();
           });
       });
     });

@@ -9,6 +9,7 @@
      ═══════════════════════════════════════════════════════════════════════ */
   var COPY = {
     en: {
+      summary: "We use analytics cookies only if you accept.",
       description: "We use cookies to analyse site traffic and improve your experience. Non-essential cookies (analytics) are only loaded with your explicit consent, as required by Malaysia’s Personal Data Protection (Amendment) Act 2024. No boxes are pre-ticked.",
       newsletter: "If you subscribe to our newsletter, your email is shared with our email marketing provider (Brevo) under PDPA.",
       dpoContact: "For privacy concerns, contact our Data Protection Officer at dpo@pelangicapsulehostel.com.",
@@ -23,7 +24,24 @@
       analyticsDesc: "Help us understand how visitors use the site. Includes Google Analytics and Microsoft Clarity. Only enabled with your consent.",
       alwaysOn: "Always on"
     },
+    ms: {
+      summary: "Kuki analitik hanya digunakan jika anda terima.",
+      description: "Kami menggunakan kuki untuk menganalisis trafik laman dan menambah baik pengalaman anda. Kuki bukan penting (analitik) hanya dimuatkan dengan persetujuan jelas anda, seperti yang dikehendaki oleh Akta Perlindungan Data Peribadi (Pindaan) 2024 Malaysia. Tiada kotak ditanda lebih awal.",
+      newsletter: "Jika anda melanggan surat berita kami, e-mel anda dikongsi dengan penyedia pemasaran e-mel kami (Brevo) di bawah PDPA.",
+      dpoContact: "Untuk pertanyaan privasi, hubungi Pegawai Perlindungan Data kami di dpo@pelangicapsulehostel.com.",
+      privacyLink: "Dasar Privasi",
+      acceptAll: "Terima Semua",
+      rejectAll: "Tolak Bukan Penting",
+      manage: "Urus Pilihan",
+      savePrefs: "Simpan Pilihan",
+      essentialLabel: "Kuki Penting",
+      essentialDesc: "Diperlukan untuk laman berfungsi (sesi, pilihan bahasa). Tidak boleh dimatikan.",
+      analyticsLabel: "Kuki Analitik",
+      analyticsDesc: "Membantu kami memahami cara pelawat menggunakan laman. Termasuk Google Analytics dan Microsoft Clarity. Hanya diaktifkan dengan persetujuan anda.",
+      alwaysOn: "Sentiasa aktif"
+    },
     zh: {
+      summary: "只有在您接受后，我们才会使用分析 Cookie。",
       description: "我们使用Cookie来分析网站流量并改善您的体验。根据马来西亚2024年《个人数据保护（修正）法令》，非必要Cookie（分析）仅在您明确同意后加载。没有预勾选的复选框。",
       newsletter: "如果您订阅我们的电子通讯，您的电子邮件将根据PDPA与我们的邮件营销提供商（Brevo）共享。",
       dpoContact: "如有隐私疑虑，请联系数据保护官：dpo@pelangicapsulehostel.com。",
@@ -179,6 +197,9 @@
   }
 
   function detectLang() {
+    var page = document.documentElement.lang;
+    if (page === "zh-CN") return "zh";
+    if (page === "ms") return "ms";
     var m = document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]*)/);
     return (m && m[1] === "zh") ? "zh" : "en";
   }
@@ -197,8 +218,9 @@
     var t = COPY[detectLang()];
 
     // Populate bilingual text
-    document.getElementById("cc-body-text").textContent =
-      t.description + " " + t.newsletter + " " + t.dpoContact + " ";
+    document.getElementById("cc-body-text").textContent     = t.summary;
+    document.getElementById("cc-details").textContent =
+      t.description + " " + t.newsletter + " " + t.dpoContact;
     document.getElementById("cc-privacy-link").textContent  = t.privacyLink;
     document.getElementById("cc-manage").textContent        = t.manage;
     document.getElementById("cc-reject").textContent        = t.rejectAll;
@@ -212,6 +234,26 @@
 
     banner.classList.remove("hidden");
 
+    // While the banner is up, focus scrolling must stop above it, and the page
+    // needs that much extra room so the last controls can scroll clear.
+    function reserve() {
+      var h = banner.classList.contains("hidden") ? 0 : banner.offsetHeight;
+      document.documentElement.classList.toggle("cc-open", h > 0);
+      document.documentElement.style.scrollPaddingBottom = h ? h + "px" : "";
+      document.body.style.paddingBottom = h ? h + "px" : "";
+    }
+    reserve();
+    window.addEventListener("resize", reserve);
+    // scroll-padding only applies when the browser decides to scroll; a tall field
+    // that is already partly on screen stays where it is, so nudge it clear.
+    document.addEventListener("focusin", function (e) {
+      if (banner.classList.contains("hidden") || banner.contains(e.target)) return;
+      requestAnimationFrame(function () {
+        var over = e.target.getBoundingClientRect().bottom - banner.getBoundingClientRect().top;
+        if (over > 0) window.scrollBy({ top: over + 8, behavior: "instant" });
+      });
+    });
+
     var analyticsChecked = false; // NOT pre-ticked
     var prefsPanel  = document.getElementById("cc-prefs-panel");
     var actionBtns  = document.getElementById("cc-action-btns");
@@ -222,11 +264,13 @@
       setConsentCookie("accepted");
       dispatchConsentEvent("accepted");
       banner.classList.add("hidden");
+      reserve();
     }
     function reject() {
       setConsentCookie("rejected");
       dispatchConsentEvent("rejected");
       banner.classList.add("hidden");
+      reserve();
     }
 
     toggle.addEventListener("click", function () {
@@ -248,6 +292,7 @@
     document.getElementById("cc-manage").addEventListener("click", function () {
       prefsPanel.classList.remove("hidden");
       actionBtns.classList.add("hidden");
+      reserve();
     });
     document.getElementById("cc-reject").addEventListener("click", reject);
     document.getElementById("cc-accept").addEventListener("click", accept);

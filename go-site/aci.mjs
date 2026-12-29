@@ -80,7 +80,7 @@ function parseBlogPosts() {
 function parseSearchIndex() {
   const src = readFileSync(join(__dirname, "static", "js", "widgets_b.js"), "utf8");
   const entries = [];
-  const re = /\{ title: "([^"]+)"[^\n]*?url: "([^"]+)"[^\n]*?(?:live: "([^"]+)")?\s*\},?\n/g;
+  const re = /\{ title: "([^"]+)"[^\n]*?url: "([^"]+)"[^\n]*?(?:live: "([^"]+)")?\s*\},?\r?\n/g;
   let m;
   while ((m = re.exec(src)) !== null) {
     entries.push({ title: m[1], url: m[2], live: m[3] || null });

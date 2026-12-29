@@ -15,6 +15,7 @@
     menu.classList.toggle("opacity-0", !open);
     menu.classList.toggle("-translate-y-4", !open);
     menu.classList.toggle("pointer-events-none", !open);
+    menu.inert = !open; // closed links must not take focus or be read aloud
   }
   if (menuBtn) {
     menuBtn.addEventListener("click", function () {
@@ -32,7 +33,10 @@
 
   // Search (Ctrl/Cmd+K + [data-search-open] buttons) is owned by widgets_b.js.
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setMenu(false);
+    if (e.key !== "Escape") return;
+    var wasOpen = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
+    setMenu(false);
+    if (wasOpen) menuBtn.focus();
   });
 
   // --- PWA service worker registration (ports Serwist sw.ts) ---

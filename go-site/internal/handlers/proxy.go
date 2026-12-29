@@ -16,12 +16,11 @@ import (
 // Reverse proxies replacing the Next.js next.config.ts rewrites:
 //   /book                → ${PMS2_API_URL}/book              (booking SPA shell)
 //   /assets/:path*       → ${PMS2_API_URL}/assets/:path*     (Vite chunks)
-//   /api/:path*          → ${PMS2_API_URL}/api/:path*        (booking gateway)
+//   /api/<named paths>   → ${PMS2_API_URL} (booking gateway, see proxy_allow.go)
 //   /api/chat/:path*     → ${RAINBOW_API_URL}/api/chat/:path*(webchat)
 //
-// The /book SPA is the full PMS frontend: besides /api/public/* it calls
-// /api/settings, /api/business-config, /api/csrf-token, /api/auth/* etc. on the
-// booking gateway, so the whole /api/* namespace is forwarded there — the
+// The /book SPA is the full PMS frontend, but the public site forwards only the
+// gateway paths listed in proxy_allow.go. Anything else under /api/ is 404; the
 // marketing site's own API routes (/api/ari, /api/contact, /api/revalidate, …)
 // are registered with more specific patterns and take precedence.
 //
@@ -135,12 +134,5 @@ func (h *Handler) registerProxies(mux *http.ServeMux) {
 		log.Printf("proxy: book proxy: %v", berr)
 		mux.Handle("/book", admin)
 	}
-	mux.Handle("/assets/", admin)
-	// Webchat goes to Rainbow AI (a different upstream than the booking gateway).
-	// More specific than the /api/ catch-all below, so it wins for /api/chat/*.
-	mux.Handle("/api/chat/", rainbow)
-	// Everything else under /api/ → booking gateway. The marketing site's own
-	// /api/* handlers (registered via page init()s with method+exact patterns)
-	// are more specific and take precedence over this catch-all.
-	mux.Handle("/api/", admin)
+	registerUpstreams(mux, admin, rainbow)
 }

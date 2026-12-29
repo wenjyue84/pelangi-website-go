@@ -84,7 +84,7 @@ Book directly on our website for the best rates with no booking fees:
 - [Visa Run Guide](https://pelangicapsulehostel.com/visa-run) — using JB as a base for Singapore visa runs
 - [Capsule Hotel in Johor Bahru](https://pelangicapsulehostel.com/capsule-hotel-johor-bahru) — what a capsule pod is, rates, and how it compares to dorms and budget hotels
 - [What's On in Johor Bahru](https://pelangicapsulehostel.com/events) — dated calendar of JB events, public holidays, and long weekends that affect accommodation demand
-- [Safety Guidelines](https://pelangicapsulehostel.com/safety-guidelines) — hostel safety and security information
+- [Online Safety and Content Reporting](https://pelangicapsulehostel.com/terms#online-safety) — how to report content on this website
 - [中文页面 (Chinese)](https://pelangicapsulehostel.com/zh) — Simplified Chinese property overview
 - [Guide for Indian Travelers](https://pelangicapsulehostel.com/india) — visa notes, vegetarian food, and routes from India or via Singapore
 
@@ -369,7 +369,7 @@ __BLOG_SECTION__
 - [Getting Here](https://pelangicapsulehostel.com/getting-here)
 - [Check-in Guide](https://pelangicapsulehostel.com/check-in)
 - [Visa Run Guide](https://pelangicapsulehostel.com/visa-run)
-- [Safety Guidelines](https://pelangicapsulehostel.com/safety-guidelines)
+- [Online Safety and Content Reporting](https://pelangicapsulehostel.com/terms#online-safety)
 - [Book Now](https://pelangicapsulehostel.com/book)
 - [Blog](https://pelangicapsulehostel.com/blog)
 - [Guest Guide](https://pelangicapsulehostel.com/guide)

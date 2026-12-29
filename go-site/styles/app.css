@@ -283,6 +283,8 @@
     overflow-x: hidden;
   }
   h2, h3, section[id] { scroll-margin-top: 5rem; }
+  /* The cookie banner covers these; hidden so focus cannot land underneath it. */
+  .cc-open :is(#mobile-booking-bar, #desktop-booking-bar, #chat-fab, #chat-panel, .lang-pill) { visibility: hidden; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   @media (max-width: 767px) {

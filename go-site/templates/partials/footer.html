@@ -34,6 +34,7 @@
           <li><a href="/amenities" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Amenities</a></li>
           <li><a href="/gallery" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Gallery</a></li>
           <li><a href="/location" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Location</a></li>
+          {{if eq .Lang "zh-CN"}}<li><a href="/zh/contact" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">联系我们</a></li>{{else if eq .Lang "ms"}}<li><a href="/ms/contact" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Hubungi Kami</a></li>{{end}}
           <li><a href="/events" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">What&#39;s On in JB</a></li>
           <li><a href="/tourist-help" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Tourist Help</a></li>
           <li><a href="/book" class="min-h-6 text-stone-400 hover:text-white transition-colors duration-200">Book Now</a></li>

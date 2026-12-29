@@ -337,6 +337,9 @@ func mcpEvents(args map[string]any) map[string]any {
 
 // ─── pelangi_create_inquiry ────────────────────────────────────────────────
 
+// insertInquiry is a variable so tests can capture what would be stored.
+var insertInquiry = db.InsertInquiry
+
 func mcpCreateInquiry(args map[string]any) map[string]any {
 	msg, _ := args["message"].(string)
 	if strings.TrimSpace(msg) == "" {
@@ -354,13 +357,21 @@ func mcpCreateInquiry(args map[string]any) map[string]any {
 			"isError": true,
 		}
 	}
-	str := func(k string) string { s, _ := args[k].(string); return s }
+	// First non-empty value: the published schema names, then the older camelCase.
+	str := func(keys ...string) string {
+		for _, k := range keys {
+			if s, _ := args[k].(string); s != "" {
+				return s
+			}
+		}
+		return ""
+	}
 	guests := 0
 	if g, ok := args["guests"].(float64); ok {
 		guests = int(g)
 	}
-	id, err := db.InsertInquiry(context.Background(), str("name"), str("email"), str("phone"), msg,
-		str("checkIn"), str("checkOut"), guests, str("sessionId"), "chatbot")
+	id, err := insertInquiry(context.Background(), str("name"), str("email"), str("phone"), msg,
+		str("check_in", "checkIn"), str("check_out", "checkOut"), guests, str("session_id", "sessionId"), "chatbot")
 	if err != nil {
 		return map[string]any{
 			"content": []any{map[string]string{"type": "text", "text": `{"success":false,"message":"Could not save inquiry. Please WhatsApp +60103084289"}`}},

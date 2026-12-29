@@ -153,6 +153,10 @@ func (h *Handler) ari(w http.ResponseWriter, r *http.Request) {
 	pmsAvail, pmsOK := -1, false
 	if avail == nil {
 		pmsAvail, pmsOK = pmsAvailableBeds(checkin, checkout)
+		if !pmsOK {
+			writeAvailabilityUnknown(w)
+			return
+		}
 	}
 	pmsRemaining := pmsAvail
 
@@ -220,6 +224,15 @@ func (h *Handler) ari(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Cache-Control", "public, max-age=300, s-maxage=300")
 	writeJSON(w, http.StatusOK, resp)
+}
+
+// writeAvailabilityUnknown answers when no live source could be asked: never
+// claim free beds, and never let a cache keep the outage.
+func writeAvailabilityUnknown(w http.ResponseWriter) {
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusServiceUnavailable, map[string]string{
+		"error": "Live availability is temporarily unavailable. Please try again later or contact the hostel.",
+	})
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

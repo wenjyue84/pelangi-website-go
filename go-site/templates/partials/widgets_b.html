@@ -1,24 +1,20 @@
-{{define "widgetsB"}}
-<!-- ═══════════════════════════════════════════════════════════════════
-     widgets_b.html — static HTML for CookieConsent + SearchDialog.
-     Behaviour driven by go-site/static/js/widgets_b.js (IIFE).
-     Both panels start hidden; JS shows them on demand.
-     ═══════════════════════════════════════════════════════════════════ -->
-
+{{define "cookieBanner"}}
 <!-- ── Cookie Consent Banner ────────────────────────────────────────── -->
+<!-- First in <body> so it is first in tab order. Kept short (about a third of a
+     360x640 screen); the full PDPA notice sits under "Manage Preferences". -->
 <div
   id="cookie-banner"
   role="dialog"
   aria-label="Cookie consent"
   aria-describedby="cookie-consent-description"
-  class="fixed bottom-0 left-0 right-0 z-60 p-4 md:p-6 entry-fade-up hidden"
+  class="fixed bottom-0 left-0 right-0 z-60 p-2 md:p-4 entry-fade-up hidden"
   style="transition-behavior:allow-discrete"
 >
-  <div class="mx-auto max-w-3xl rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 shadow-xl md:p-6">
+  <div class="mx-auto max-w-3xl max-h-[85vh] overflow-y-auto rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-3 shadow-xl md:p-4">
 
-    <!-- Description paragraph — text nodes injected by widgets_b.js -->
-    <p id="cookie-consent-description" class="text-sm text-stone-600 dark:text-stone-400 md:text-base">
-      <span id="cc-body-text"></span><a
+    <!-- One sentence — text nodes injected by widgets_b.js -->
+    <p id="cookie-consent-description" class="text-sm text-stone-600 dark:text-stone-400">
+      <span id="cc-body-text"></span> <a
         href="/privacy-policy"
         id="cc-privacy-link"
         class="underline text-stone-700 hover:text-stone-900 dark:text-stone-300 dark:hover:text-stone-100"
@@ -26,7 +22,8 @@
     </p>
 
     <!-- Manage Preferences panel (hidden until "Manage" is clicked) -->
-    <div id="cc-prefs-panel" class="hidden mt-4 space-y-3 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 p-4">
+    <div id="cc-prefs-panel" class="hidden mt-3 space-y-3 rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-900 p-3">
+      <p id="cc-details" class="text-xs text-stone-600 dark:text-stone-400"></p>
 
       <!-- Essential — always on -->
       <div class="flex items-start justify-between gap-3">
@@ -62,26 +59,34 @@
     </div>
 
     <!-- Action buttons (shown when prefs panel is hidden) -->
-    <div id="cc-action-btns" class="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end sm:gap-3">
-      <button
-        type="button"
-        id="cc-manage"
-        class="rounded-lg border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-700 px-5 py-2.5 text-sm font-medium text-stone-700 dark:text-stone-300 transition-colors hover:bg-stone-50 dark:hover:bg-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
-      ></button>
+    <div id="cc-action-btns" class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-3">
       <button
         type="button"
         id="cc-reject"
-        class="rounded-lg border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-700 px-5 py-2.5 text-sm font-medium text-stone-700 dark:text-stone-300 transition-colors hover:bg-stone-50 dark:hover:bg-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+        class="rounded-lg border border-stone-500 dark:border-stone-600 bg-white dark:bg-stone-700 px-3 py-2 text-sm font-medium text-stone-700 dark:text-stone-300 transition-colors hover:bg-stone-50 dark:hover:bg-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
       ></button>
       <button
         type="button"
         id="cc-accept"
-        class="rounded-lg bg-amber-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+        class="rounded-lg bg-amber-700 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+      ></button>
+      <button
+        type="button"
+        id="cc-manage"
+        class="col-span-2 sm:col-span-1 sm:order-first sm:justify-self-start py-1 text-xs font-medium underline text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
       ></button>
     </div>
 
   </div>
 </div>
+{{end}}
+
+{{define "widgetsB"}}
+<!-- ═══════════════════════════════════════════════════════════════════
+     widgets_b.html — static HTML for SearchDialog (CookieConsent is "cookieBanner" above).
+     Behaviour driven by go-site/static/js/widgets_b.js (IIFE).
+     Both panels start hidden; JS shows them on demand.
+     ═══════════════════════════════════════════════════════════════════ -->
 
 <!-- ── Search Dialog ─────────────────────────────────────────────────── -->
 <div

@@ -114,9 +114,20 @@
   aria-label="Quick booking bar"
 >
   <div class="bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-700 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] dark:shadow-[0_-2px_10px_rgba(0,0,0,0.3)] px-4 py-3 flex items-center justify-between gap-3">
-    <div class="flex flex-col min-w-0">
-      <span class="text-sm font-semibold text-stone-800 dark:text-stone-200 truncate">RM30 1st night (direct) &middot; RM35 after</span>
-      <span data-live-availability class="hidden text-xs font-medium text-red-600 dark:text-red-400 truncate"></span>
+    <div class="flex flex-col min-w-0 leading-tight">
+      {{/* /book renders this partial with no data, so it falls back to English. */}}
+      {{$lang := "en"}}{{with .}}{{$lang = .Lang}}{{end}}
+      {{if eq $lang "zh-CN"}}
+      <span class="text-sm font-semibold text-stone-800 dark:text-stone-200">首晚 RM30（官网直订）</span>
+      <span class="text-xs text-stone-600 dark:text-stone-300">之后每晚 RM35</span>
+      {{else if eq $lang "ms"}}
+      <span class="text-sm font-semibold text-stone-800 dark:text-stone-200">RM30 malam pertama (terus)</span>
+      <span class="text-xs text-stone-600 dark:text-stone-300">RM35 malam seterusnya</span>
+      {{else}}
+      <span class="text-sm font-semibold text-stone-800 dark:text-stone-200">RM30 1st night (direct)</span>
+      <span class="text-xs text-stone-600 dark:text-stone-300">RM35 a night after</span>
+      {{end}}
+      <span data-live-availability class="hidden text-xs font-medium text-red-600 dark:text-red-400"></span>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <a

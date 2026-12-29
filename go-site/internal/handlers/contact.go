@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"log"
 	"net/http"
 	"net/url"
 	"os"
@@ -12,6 +13,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"pelangi-website/internal/data"
 )
 
 // contact serves POST /api/contact, ported from site/src/app/actions/contact.ts
@@ -66,10 +69,9 @@ func (h *Handler) contactSubmit(w http.ResponseWriter, r *http.Request) {
 	var ci time.Time
 	if checkIn != "" {
 		t, err := time.Parse(dateLayout, checkIn)
-		today := time.Now().Truncate(24 * time.Hour)
 		if err != nil {
 			fe["checkIn"] = "Please enter a valid check-in date in YYYY-MM-DD format (e.g. 2026-04-01)."
-		} else if t.Before(today) {
+		} else if checkIn < data.TodayMYT() {
 			fe["checkIn"] = "Check-in date cannot be in the past. Please select today or a future date."
 		} else {
 			ci = t
@@ -101,30 +103,42 @@ func (h *Handler) contactSubmit(w http.ResponseWriter, r *http.Request) {
 	resendKey := os.Getenv("RESEND_API_KEY")
 	admins := adminRecipients()
 	if resendKey == "" || len(admins) == 0 {
+		log.Println("contact: inquiry not sent: RESEND_API_KEY/ADMIN_EMAIL not set")
 		writeJSON(w, http.StatusOK, contactResult{Success: false, Message: "Our contact form is temporarily unavailable. Please WhatsApp us at +60 10-308 4289."})
 		return
 	}
 
-	// Admin notification (blocking).
+	// Admin notification (blocking), one recipient at a time so that one refused
+	// address does not lose the mail for the others. Logs carry no guest data.
 	adminHTML := buildAdminEmailHTML(name, email, phone, checkIn, checkOut, guests, message)
-	if err := resendSend(resendKey, resendEmail{
-		From: "Pelangi Capsule Hostel <noreply@pelangicapsulehostel.com>", To: admins,
-		Subject: "New inquiry from " + name, HTML: adminHTML, ReplyTo: email,
-	}); err != nil {
+	sent := 0
+	for i, admin := range admins {
+		if err := resendSend(resendKey, resendEmail{
+			From: resendFrom(), To: []string{admin},
+			Subject: "New inquiry from " + name, HTML: adminHTML, ReplyTo: email,
+		}); err != nil {
+			log.Printf("contact: admin email to recipient %d of %d failed: %v", i+1, len(admins), err)
+			continue
+		}
+		sent++
+	}
+	if sent == 0 {
 		writeJSON(w, http.StatusOK, contactResult{Success: false, Message: "Something went wrong. Please try again or WhatsApp us at +60 10-308 4289."})
 		return
 	}
 
 	// Guest auto-reply + Meta CAPI (deferred, best-effort).
 	go func() {
-		_ = resendSend(resendKey, resendEmail{
-			From: "Pelangi Capsule Hostel <noreply@pelangicapsulehostel.com>", To: []string{email},
+		if err := resendSend(resendKey, resendEmail{
+			From: resendFrom(), To: []string{email},
 			Subject: "We received your inquiry — Pelangi Capsule Hostel", HTML: buildGuestAutoReplyHTML(name),
-		})
+		}); err != nil {
+			log.Printf("contact: guest auto-reply failed: %v", err)
+		}
 		sendMetaContactEvent(email, phone)
 	}()
 
-	writeJSON(w, http.StatusOK, contactResult{Success: true, Message: "Thank you! We've received your inquiry and will respond within 24 hours. Check your email for a confirmation."})
+	writeJSON(w, http.StatusOK, contactResult{Success: true, Message: "Thank you! We've received your inquiry and will respond within 24 hours."})
 }
 
 type contactResult struct {
@@ -168,7 +182,8 @@ func verifyTurnstile(token string) bool {
 	if strings.TrimSpace(token) == "" {
 		return false
 	}
-	resp, err := http.PostForm("https://challenges.cloudflare.com/turnstile/v0/siteverify",
+	client := &http.Client{Timeout: 10 * time.Second}
+	resp, err := client.PostForm("https://challenges.cloudflare.com/turnstile/v0/siteverify",
 		url.Values{"secret": {secret}, "response": {token}})
 	if err != nil {
 		return false
@@ -202,6 +217,15 @@ type resendEmail struct {
 	Subject string   `json:"subject"`
 	HTML    string   `json:"html"`
 	ReplyTo string   `json:"reply_to,omitempty"`
+}
+
+// resendFrom is the sender address; RESEND_FROM overrides it while the site's
+// own domain is not verified at Resend.
+func resendFrom() string {
+	if v := strings.TrimSpace(os.Getenv("RESEND_FROM")); v != "" {
+		return v
+	}
+	return "Pelangi Capsule Hostel <noreply@pelangicapsulehostel.com>"
 }
 
 func resendSend(apiKey string, e resendEmail) error {

@@ -26,6 +26,16 @@ func (h *Handler) Middleware(next http.Handler) http.Handler {
 		hdr.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		hdr.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
 
+		// --- Junk PHP / WP paths → 410 before any redirect (Bing 2026-11-25) ---
+		// This is a Go binary: no *.php file can exist. Old WordPress-era spam
+		// (kazoo.php, godsend.php, hiroshi.php ...) must answer 410 directly, not
+		// 404, and /wp-admin/ must not 301 to /wp-admin before it 410s.
+		if isJunkPath(path) {
+			w.Header().Set("X-Robots-Tag", "noindex")
+			w.WriteHeader(http.StatusGone)
+			return
+		}
+
 		// --- Trailing-slash / double-slash canonicalisation (hunt 2026-07-11) ---
 		// /blog/some-post/ and /blog// were hard 404s (Go 1.22 ServeMux has no
 		// trailing-slash variant of GET /blog/{slug}); redirect to the clean
@@ -105,7 +115,20 @@ var wpPathPrefixes = []string{
 	"/wp-cron.php", "/xmlrpc.php", "/wp-signup.php", "/wp-activate.php",
 }
 
-var wpQueryParams = []string{"p", "page_id", "cat", "tag", "author", "m", "feed", "paged"}
+// isJunkPath reports whether path is a *.php request or a legacy WordPress path.
+func isJunkPath(path string) bool {
+	if strings.HasSuffix(strings.ToLower(path), ".php") {
+		return true
+	}
+	for _, p := range wpPathPrefixes {
+		if path == p || strings.HasPrefix(path, p+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+var wpQueryParams =[]string{"p", "page_id", "cat", "tag", "author", "m", "feed", "paged"}
 
 type rlRoute struct {
 	prefix string
@@ -119,12 +142,18 @@ var rateLimitRoutes = []rlRoute{
 
 const rateWindow = time.Minute
 
+// clientIP returns the visitor's address from the headers the proxies set
+// themselves: Cloudflare overwrites CF-Connecting-IP, nginx sets X-Real-IP. In
+// X-Forwarded-For only the last value is added by nginx; earlier ones can be
+// invented by the client to dodge the rate limits.
 func clientIP(r *http.Request) string {
-	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
-		return strings.TrimSpace(strings.Split(xff, ",")[0])
+	for _, name := range []string{"CF-Connecting-IP", "X-Real-IP"} {
+		if ip := strings.TrimSpace(r.Header.Get(name)); ip != "" {
+			return ip
+		}
 	}
-	if xr := r.Header.Get("X-Real-IP"); xr != "" {
-		return xr
+	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+		return strings.TrimSpace(xff[strings.LastIndex(xff, ",")+1:])
 	}
 	return "unknown"
 }

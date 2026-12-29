@@ -3,8 +3,7 @@
 // the Next.js `cache()` + 5-minute s-maxage used by the ARI endpoint.
 //
 // Until BEDS24_API_KEY / BEDS24_PROPERTY_ID are configured, CachedAvailability
-// returns nil so callers fall back to local room inventory totals (matching the
-// TypeScript getCachedAvailability fallback behavior).
+// returns nil so callers ask the PMS instead; nil never means "all rooms free".
 package beds24
 
 import (
@@ -33,8 +32,8 @@ var (
 
 // CachedAvailability returns live availability for the given stay, cached for
 // cacheTTL keyed by checkin|checkout. Returns nil when the channel manager is
-// not configured or the upstream call fails — callers must fall back to local
-// inventory in that case.
+// not configured or the upstream call fails — callers must ask another
+// live source or report availability as unknown.
 func CachedAvailability(checkin, checkout string) []RoomAvailability {
 	key := checkin + "|" + checkout
 
@@ -57,7 +56,7 @@ func CachedAvailability(checkin, checkout string) []RoomAvailability {
 
 // fetch performs the live Beds24 pull. TODO(port): implement the Beds24 v2 ARI
 // call ported from site/src/lib/cached-availability.ts + channel-manager config.
-// Returns nil while unconfigured so the ARI endpoint serves local totals.
+// Returns nil while unconfigured so the ARI endpoint asks the PMS.
 func fetch(checkin, checkout string) []RoomAvailability {
 	return nil
 }
