@@ -403,3 +403,10 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Cover: Commons Bangunan_Sultan_Iskandar_2.jpg, Slleong, CC0.
 - Also published `new-year-eve-2026-johor-bahru-countdown-fireworks-drone-show` + ZH/MS: written 26 Dec, was 404 (no deploy/log). Sources as fetched 26 Dec, not re-read today.
 - vet/test/build ok (ram-gate), binary md5 ba3dd1ed (previous 02815f4e, backup pelangi-go.bak.20261228-pre-outage-post). 6 posts 200 + marker, 2 covers 200, check-blog-covers --live PASSED.
+
+## [2026-12-29] daily-blog | 1 January 2027 changes checklist (EN, +ZH, +MS)
+- Slugs `1-january-2027-changes-johor-singapore-travellers-checklist`, `2027-nian-1-yue-1-ri-xinshan-xinjiapo-guoguan-xingui-qingdan`, `perubahan-1-januari-2027-johor-singapura-senarai-semak`; file `go-site/internal/data/blog_jan2027_checklist_20261229.go`.
+- Sources fetched 2026-12-29: CJ.MY, Goody Feed, The Star (MyNIISe 16 Dec, taxi fee 25 Jun, JPJ 11 Dec), VisasNews, FMT, Mothership (VEP, JPJ), The Vibes. Digital clearance launch date unconfirmed (stated).
+- Cover: Commons Johor-Singapore_Causeway_20240816_163357.jpg, ZKang123, CC BY-SA 4.0 (credited in caption).
+- go vet/test/build.sh ok (ram-gate), md5 ad6bdc77 (previous ba3dd1ed, backup pelangi-go.bak.20261229-pre-jan2027-post). 3 posts 200 + marker, cover 200, check-blog-covers --live PASSED.
+- Gotcha: under mm.ps1, `bash ./build.sh` can exit 0 without building; use `& "C:\Program Files\Git\bin\bash.exe" --login -c "exec ./build.sh > <log> 2>&1"` and check the binary timestamp.
