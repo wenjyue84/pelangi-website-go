@@ -410,3 +410,15 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Cover: Commons Johor-Singapore_Causeway_20240816_163357.jpg, ZKang123, CC BY-SA 4.0 (credited in caption).
 - go vet/test/build.sh ok (ram-gate), md5 ad6bdc77 (previous ba3dd1ed, backup pelangi-go.bak.20261229-pre-jan2027-post). 3 posts 200 + marker, cover 200, check-blog-covers --live PASSED.
 - Gotcha: under mm.ps1, `bash ./build.sh` can exit 0 without building; use `& "C:\Program Files\Git\bin\bash.exe" --login -c "exec ./build.sh > <log> 2>&1"` and check the binary timestamp.
+
+## [2026-12-30] content | JB mall events 31 Dec 2026 - 13 Jan 2027 (pelangi-blog-events)
+- Slug `johor-bahru-mall-events-31-dec-13-jan-2027`; file `go-site/internal/data/blog_jb_mall_events_20261230.go`; generated card cover.
+- Sources fetched 2026-12-30: Mid Valley Southkey what's-on, Sutera Mall, Toppen, AEON, johormalls.com event pages, Oriental Daily, AllEvents (mattress fair, listing only), JomRun. Toppen countdown unverified (everythingboleh 403), not listed.
+- go vet + build.sh ok via ram-gate (job 20261230-100348-a13f), md5 b30f0a9b (previous 79a8c3f2, backup pelangi-go.bak.20261230-pre-mall-events). Deployed to contabo-primary; page 200 + markers, cover 200, on /blog, check-blog-covers --live PASSED.
+- Tracked change besides the new post: rebuilt static/css/app.css. Not committed.
+
+## [2026-12-30] daily-blog | BAS.MY Johor Bahru new contract from 1 January 2027 (EN, +ZH, +MS)
+- Slugs `bas-my-johor-bahru-bus-2027-what-visitors-should-know`, `xinshan-bas-my-bashi-2027-xin-heyue-youke-xuzhi`, `bas-my-johor-bahru-2027-apa-pelawat-perlu-tahu`; file `go-site/internal/data/blog_basmy_jb_2027_20261230.go`.
+- Sources fetched 2026-12-30: Bernama 21 Nov, The Edge 23 Nov, The Star 8 Dec and 25 Nov, CJ.MY, Land Transport Guru (unofficial: routes, payment). Phase dates and cash fares unpublished; route count 23 vs 24 (both stated).
+- Cover: Commons photo by *angys* (Causeway Link MyBAS T14), CC BY-SA 4.0, credited in caption.
+- go vet/test/build.sh ok via ram-gate (job 20261230-120452-acf9), md5 9aa935fb (previous b30f0a9b, backup pelangi-go.bak.20261230-pre-basmy-post). 3 posts 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
