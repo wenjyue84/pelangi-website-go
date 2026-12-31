@@ -422,3 +422,9 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Sources fetched 2026-12-30: Bernama 21 Nov, The Edge 23 Nov, The Star 8 Dec and 25 Nov, CJ.MY, Land Transport Guru (unofficial: routes, payment). Phase dates and cash fares unpublished; route count 23 vs 24 (both stated).
 - Cover: Commons photo by *angys* (Causeway Link MyBAS T14), CC BY-SA 4.0, credited in caption.
 - go vet/test/build.sh ok via ram-gate (job 20261230-120452-acf9), md5 9aa935fb (previous b30f0a9b, backup pelangi-go.bak.20261230-pre-basmy-post). 3 posts 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2026-12-31] daily-blog | Thaipusam 2027 in Johor Bahru, 22 January (EN, +ZH, +MS)
+- Slugs `thaipusam-2027-johor-bahru-visitor-guide`, `2027-nian-xinshan-dabaosenjie-youke-zhinan`, `thaipusam-2027-johor-bahru-panduan-pelawat`; file `go-site/internal/data/blog_thaipusam_2027_20261231.go`.
+- Sources fetched 2026-12-31: publicholidays.com.my, 24local, malaysiaproperty1.com, The Star 2 Feb 2026 and 5 Feb 2023, MyTrip.my. 2027 JB procession route, times and road closures not published (stated).
+- Cover: Commons Batu Caves 2025 photo by *angys*, CC BY-SA 4.0, credited in caption as not JB.
+- go vet/test/build.sh ok via ram-gate (job 20261231-120330-6da3), md5 0618602c (previous 9aa935fb, backup pelangi-go.bak.20261231-pre-thaipusam-post). 3 posts 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
