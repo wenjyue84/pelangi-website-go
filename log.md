@@ -428,3 +428,16 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Sources fetched 2026-12-31: publicholidays.com.my, 24local, malaysiaproperty1.com, The Star 2 Feb 2026 and 5 Feb 2023, MyTrip.my. 2027 JB procession route, times and road closures not published (stated).
 - Cover: Commons Batu Caves 2025 photo by *angys*, CC BY-SA 4.0, credited in caption as not JB.
 - go vet/test/build.sh ok via ram-gate (job 20261231-120330-6da3), md5 0618602c (previous 9aa935fb, backup pelangi-go.bak.20261231-pre-thaipusam-post). 3 posts 200 + marker, cover 200, listed on /blog, check-blog-covers --live PASSED.
+
+## [2027-01-01] content | JB mall events 2 - 15 Jan 2027 (pelangi-blog-events)
+- Slug `johor-bahru-mall-events-2-jan-15-jan-2027`; file `go-site/internal/data/blog_jb_mall_events_20270101.go`; generated card cover.
+- Sources fetched 2027-01-01: Mid Valley Southkey what's-on + tourist privileges, Sutera Mall, AEON events, johormalls.com, AllEvents (mattress fair, listing only), JomRun, Expolah (school fair, CNY Fiesta, listing only). No dated events found for Komtar JBCC, Angsana, AEON Bukit Indah.
+- build.sh ok via ram-gate (job 20270101-100240-194f), md5 34906dd2 (previous 0618602c, backup pelangi-go.bak.20270101-pre-mall-events). Deployed to contabo-primary; page 200 + markers, cover 200, on /blog, healthz ok, check-blog-covers --live PASSED.
+- Tree also carries untracked 20261230 post (already live) and rebuilt static/css/app.css. Not committed.
+- Gotcha: `ssh deploy@... 'pm2 restart ...'` fails with "pm2: command not found" (non-login shell); use `bash -ic "pm2 restart pelangi-website-go"`.
+
+## [2027-01-01] daily-blog | Jalan Jim Quee pick-up at the JB checkpoint (EN, +ZH, +MS)
+- Slugs `jalan-jim-quee-private-cars-2027-jb-checkpoint-pick-up-guide`, `xinshan-guanka-jim-quee-lu-2027-sijiache-jiesong-zhinan`, `jalan-jim-quee-2027-kenderaan-persendirian-jb-sentral-panduan`; file `go-site/internal/data/blog_jim_quee_20270101.go`.
+- Sources fetched 2027-01-01: Media Digital Johor 7 Dec 2026, The Star 19 Sep / 15 Dec / 24 Dec 2026, StayWoke Property (updated 17 Dec). No official notice that enforcement started, no official fine amount (stated).
+- Cover: Commons "CIQ Jalan Jim Quee Taxi Stand 2026-09-24 - 1" by S5A-0043, CC BY 4.0, credited in caption.
+- go vet/test ok (ram-gate 20270101-120251-16ba; that job's build.sh step failed under PowerShell's bash), build.sh ok with Git bash (job 20270101-120504-0248), md5 797c2dc9 (previous 34906dd2, backup pelangi-go.bak.20270101-pre-jimquee-post). 3 posts 200 + marker, cover 200, listed on /blog, healthz ok, check-blog-covers --live PASSED.
