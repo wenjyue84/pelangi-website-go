@@ -441,3 +441,9 @@ New post johor-bahru-mall-events-30-oct-15-nov-2026 (blog_jb_mall_events_2026102
 - Sources fetched 2027-01-01: Media Digital Johor 7 Dec 2026, The Star 19 Sep / 15 Dec / 24 Dec 2026, StayWoke Property (updated 17 Dec). No official notice that enforcement started, no official fine amount (stated).
 - Cover: Commons "CIQ Jalan Jim Quee Taxi Stand 2026-09-24 - 1" by S5A-0043, CC BY 4.0, credited in caption.
 - go vet/test ok (ram-gate 20270101-120251-16ba; that job's build.sh step failed under PowerShell's bash), build.sh ok with Git bash (job 20270101-120504-0248), md5 797c2dc9 (previous 34906dd2, backup pelangi-go.bak.20270101-pre-jimquee-post). 3 posts 200 + marker, cover 200, listed on /blog, healthz ok, check-blog-covers --live PASSED.
+
+## [2027-01-02] daily-blog | JB Sentral ETS after 1 January 2027: change at KL Sentral (EN, +ZH, +MS)
+- Slugs `jb-sentral-ets-2027-change-at-kl-sentral-penang-padang-besar`, `xinshan-ets-2027-jilongpo-zhongyang-zhan-huancheng-bincheng-bashahai`, `ets-jb-sentral-2027-tukar-di-kl-sentral-pulau-pinang-padang-besar`; file `go-site/internal/data/blog_ets_kl_sentral_change_20270102.go`.
+- Sources fetched 2027-01-02: The Star 2 Nov 2026, Citizens Journal 3 Nov 2026 and its Subang Jaya report, MissLobang 12 Dec (updated 24 Dec). Departure times, fares, missed-connection rule not published; single-purchase booking not confirmed live (stated).
+- Cover: Commons "KTM ETS Class 93 at Kuala Lumpur Station" by Warikowit, CC BY 4.0, credited in caption.
+- go vet/test/build.sh ok via ram-gate (job 20270102-120434-1a82; first job 120313-ad58 failed with an empty log), md5 bff3d308 (previous 797c2dc9, backup pelangi-go.bak.20270102-pre-ets-post). Deployed to contabo-primary; 3 posts 200 + marker, cover 200, listed on /blog, healthz ok, check-blog-covers --live PASSED.
